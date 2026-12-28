@@ -98,10 +98,11 @@ lake env path/to/comparator comparator.json
 
 ## 独立检查
 
-两项检查都针对 v1.0.0 的 Lean 文件，使用上述构建得到的编译结果。
+这些检查都针对 v1.0.0 的 Lean 文件，使用上述构建得到的编译结果。
 
 - **Comparator**，在 landrun 沙箱中运行：通过。`Hilbert16.Blueprint.main` 的陈述与 `LimitCycleChallenge.lean` 中的完全一致，只用到那三条公理，nanoda 和 Lean 内核都接受这个证明。用时约 1 小时，内存约 28 GB。
-- **内核重放**：通过。Lean 内核把全部 31,455 个编译结果中的声明重新检查了一遍，共一百多万条，包括 Mathlib 和 Lean 自带库中的声明。5 个进程并行，用时约 18 分钟，内存约 21 GB。
+- **内核重放**：通过。Lean 内核把全部 31,455 个编译结果中证明可以用到的每一条声明重新检查了一遍，共一百多万条，包括 Mathlib 和 Lean 自带库中的声明。5 个进程并行，用时约 18 分钟，内存约 21 GB。
+- 对 `Hilbert16.Blueprint.Main` 运行 **`leanchecker --fresh`**：通过。用时约 56 分钟，内存约 20 GB。
 
 ## 阅读证明
 

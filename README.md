@@ -98,10 +98,11 @@ lake env path/to/comparator comparator.json
 
 ## Independent checks
 
-Both checks were run on the Lean files of v1.0.0, with the compiled files of the build above.
+The checks were run on the Lean files of v1.0.0, with the compiled files of the build above.
 
 - **Comparator**, in the landrun sandbox: passed. `Hilbert16.Blueprint.main` has exactly the statement in `LimitCycleChallenge.lean` and uses only the three axioms, and both nanoda and the Lean kernel accept the proof. It took about 1 hour and 28 GB of memory.
-- **Kernel replay**: passed. The Lean kernel checked the declarations in all 31,455 compiled files again, more than a million, including those of Mathlib and of Lean's own library. It took about 18 minutes with 5 processes and 21 GB of memory.
+- **Kernel replay**: passed. The Lean kernel checked again every declaration that a proof can use in all 31,455 compiled files, more than a million, including those of Mathlib and of Lean's own library. It took about 18 minutes with 5 processes and 21 GB of memory.
+- **`leanchecker --fresh`** on `Hilbert16.Blueprint.Main`: passed. It took about 56 minutes and 20 GB of memory.
 
 ## Reading the proof
 
