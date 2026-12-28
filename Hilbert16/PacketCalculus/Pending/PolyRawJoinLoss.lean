@@ -1,0 +1,45 @@
+import Hilbert16.Blueprint.FlagCalculus.Arithmetic.PacketPolynomial
+import Hilbert16.Blueprint.FlagCalculus.LooseSourceTuples
+import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.Blueprint.PacketBounds
+import Hilbert16.Blueprint.PacketData
+import Hilbert16.Blueprint.PacketRealizations
+import Hilbert16.Blueprint.PacketTests
+import Hilbert16.Blueprint.Systems
+import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.PacketCalculus.Pending.PolyRawAffineLoss
+import Hilbert16.PacketCalculus.PolyAssembly
+import Hilbert16.PacketCalculus.PolySources
+/-! # Joint numerical loss transport of polynomial raws -/
+
+noncomputable section
+
+namespace Hilbert16.PacketCalculus
+
+open Hilbert16.Blueprint Hilbert16.ExponentialMonomial Set
+
+variable {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
+  {C : PacketCore Tag F n b} {s : ℕ}
+
+section Leaves
+
+variable (A : LooseSourceTuple C s) (p : PacketPolynomial s)
+
+/-- Raw cutoff losses and later-band factors use one fixed nonnegative
+coefficient pair before every numerical level and constant.
+Source: 03-separation.tex:197–202; 04-calculus.tex:245–313,407–429. -/
+theorem polyRawLoss_join_exists {R Q : PacketRequest m n k b}
+    (h_src : (polyPrepReq A.toPacketTuple A.evaluationMap p R).Refines Q)
+    (ι : Type) (A_base : ControlledPacketTests F b Q ι)
+    (E_base : ∀ i, PacketEvaluation C (A_base.test i))
+    (B_base : DifferentiatedPacketBounds A_base E_base) (K : ℝ)
+    (hG : PacketLabelGrowth A_base E_base (polyPrepReq A.toPacketTuple A.evaluationMap p R) K)
+    (hside : polySideNeed A p R K ≤ R.minimumSideWeight) :
+    ∃ kappa offset : ℝ, 0 ≤ kappa ∧ 0 ≤ offset ∧
+      PolyRawLoss A.toPacketTuple A.evaluationMap p h_src A_base E_base B_base kappa offset ∧
+      PolyRawJoinLoss A.toPacketTuple A.evaluationMap p h_src A_base E_base B_base kappa offset :=
+  polyRawAffineLoss_join_exists A p h_src ι A_base E_base B_base K hG hside
+
+end Leaves
+
+end Hilbert16.PacketCalculus

@@ -1,0 +1,254 @@
+import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.FlagCalculus.CarriedFamilies
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
+import Hilbert16.Blueprint.FlagCalculus.PacketFamilyWeakening
+import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
+import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.Blueprint.PacketBounds
+import Hilbert16.Blueprint.PacketData
+import Hilbert16.Blueprint.PacketRealizations
+import Hilbert16.Blueprint.PacketTests
+import Hilbert16.Blueprint.SourceControlledBounds
+import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Calculus.AngularPreparedGoodSuccessor
+import Hilbert16.CleanRoom.Calculus.ClockValues
+import Hilbert16.CleanRoom.Calculus.FiniteListLaw
+import Hilbert16.CleanRoom.Calculus.GoodContourPhaseTransfer
+import Hilbert16.CleanRoom.Calculus.PreparedWindowSuccessorReply
+import Hilbert16.CleanRoom.Calculus.RateFamily
+import Hilbert16.CleanRoom.Calculus.ReservedWindowReadingRecut
+import Hilbert16.CleanRoom.Calculus.ScheduledScalarData
+import Hilbert16.CleanRoom.Calculus.ScheduledWindowRates
+import Hilbert16.CleanRoom.Calculus.ScheduledWindowRecording
+import Hilbert16.CleanRoom.Calculus.SingleTrackedStrip
+import Hilbert16.CleanRoom.Calculus.Targets
+import Hilbert16.CleanRoom.Calculus.TrackedSuccessorReply
+import Hilbert16.CleanRoom.Calculus.UniformGoodContourPhase
+import Hilbert16.CleanRoom.Calculus.WideFrame
+import Hilbert16.CleanRoom.Calculus.WindowTrackedPaths
+import Hilbert16.CleanRoom.JointLaw
+import Hilbert16.CleanRoom.ListedLawDefs.ChartFrame
+import Hilbert16.CleanRoom.ListedLawDefs.FiniteListLaw
+import Hilbert16.CleanRoom.ListedLawDefs.WideFrame
+import Hilbert16.CleanRoom.Tools.JointLawChartRebase
+import Hilbert16.CleanRoom.Tools.JointLawLaterBands
+import Hilbert16.CleanRoom.Tools.JointLawReplyHorizontalPhase
+import Hilbert16.CleanRoom.Tools.JointLawReplyStartTransfer
+import Hilbert16.CleanRoom.Tools.JointLawReserveRequests
+import Hilbert16.RequestRooms.AngularRooms
+/-! # The recorded cutoff answer after a common advance
+
+Form the earlier reference with the reserve and then select the literal
+working tests. The cofinal advance retains the old path, its marks, and
+the contours and collars of all held joins.
+Source: `03-separation.tex:91–112,142–172,1211–1255,1335–1354`;
+`04-calculus.tex:42–77,95–158,223–241`. -/
+
+set_option autoImplicit false
+noncomputable section
+
+namespace Hilbert16.CleanRoom.JointGrowth.ReserveDraft
+
+open Filter Set Hilbert16.Blueprint Hilbert16.InversePackets.DatumEstimates Hilbert16.Separation
+open Hilbert16.FramePolynomial Hilbert16.CleanRoom.RateFamily
+open scoped Topology
+open private clock_diverges from Hilbert16.CleanRoom.Tools.JointLawChartRebase
+
+open private logarithm_of_same_determination from Hilbert16.CleanRoom.Tools.JointLawReplyStartTransfer
+
+variable {Tag T₀ : Type} {m n n₀ k : ℕ} {F : FlagSignature m k} {b : Space n} {b₀ : Space n₀}
+  {C : PacketCore Tag F n b} {C₀ : PacketCore T₀ F n₀ b₀}
+  {V : ServedChart C} {near : Set (ComplexSpace n)} {growth : PacketRequest m n k b → ℝ}
+  {R : PacketRequest m n k b}
+
+set_option maxHeartbeats 4800000 in
+theorem ScheduledScalarData.windowAdvance
+    (P : ScheduledScalarData V.carrier C growth)
+    {plan : ∀ R : PacketRequest m n k b, PlannedPacketRequest C R}
+    {availability : PacketAvailability C plan}
+    {rate : ℝ} (a' : P.Answer)
+    (record : SelectedHistoryFamily availability rate (P.working a') → Prop)
+    (register : ScheduledWindowRecording P near a' record)
+    (old : SelectedHistoryFamily availability rate R)
+    (held : WindowTrackedFamily V near growth old.family old.evaluation)
+    {O : StripTests n b ℕ} {box : Set (ComplexSpace n)}
+    {B : ControlledPacketTests F b (P.admission a') ℕ}
+    {seed : ∀ i, PacketFlagEvaluation C (B.test i)} {delay power : ℝ}
+    (L : LaterWindowAtSelectedContours V near O box R.retainedJoins old.family (fun i => (old.evaluation i).flag) delay power B seed)
+    (lower : 2 < power) (high : power ≤ V.power)
+    {shift : ℝ} (delayed : delay ≤ shift) (paidBack : (P.admission a').backstep - R.backstep ≤ shift) :
+    ∃ Z : SelectedHistoryFamily availability rate (P.working a'),
+      Z.Exact ∧ old.Successor shift Z ∧ ExpressionsKept old.family Z.family ∧
+      (∃ t ∈ Z.family.threshold.comparisons, t.1 = RateExpression.sinceAnchor) ∧
+      UniformGoodContourPhase Z.family ∧ (UniformHorizontalPhase B → UniformHorizontalPhase Z.family) ∧
+      SelectedReplyEstimates Z ∧ (ClockValuesAtMost old.family.threshold 0 → ClockValuesAtMost Z.family.threshold 0) ∧
+      WindowTrackedPath V near Z.family O box ∧ WindowTrackedFamily V near growth Z.family Z.evaluation ∧
+      (∀ i, (Z.family.test i).geometry.sidePower = power ∧
+        (Z.family.test i).geometry.sideWeight = (B.test i).geometry.sideWeight ∧
+        (Z.family.test i).geometry.epsilon = (B.test i).geometry.epsilon) ∧
+      (∀ i sign j, ((Z.family.test i).geometry.room sign j).domain ⊆
+        ((B.test i).geometry.room sign j).domain) ∧ SelectedRateEstimates Z growth ∧
+      record Z ∧
+      (∀ q : PacketSourceIndex Z.bounds.toUniformPacketBounds, q.term.mechanism.joinIndex = none) := by
+  let W := P.working a'
+  let fit := refines_replyReference W (P.reserve_nonnegative a')
+  let anchor (i : ℕ) : ℝ := (old.family.test i).workingAnchor + shift
+  let H : RateThreshold m := ⟨(RateExpression.sinceAnchor, 0) :: old.family.threshold.comparisons⟩
+  obtain ⟨earlier, flags, trackedEarlier, angularEarlier, taylorEarlier, earlierThreshold, horizontal, earlierCut⟩ := L.tracked.exists_restarted L.angular L.taylor seed anchor
+    (fun i => (L.tests.anchors i).trans (add_le_add_right delayed _)) H (fun i e used => by
+      rcases List.mem_cons.mp used with rfl | kept
+      · exact clock_diverges _
+      · rw [L.path i]
+        exact old.family.comparisons_diverge i e kept)
+  let A := P.reading a' earlier
+  have threshold : A.threshold = ⟨H.comparisons ++ B.threshold.comparisons⟩ := earlierThreshold
+  have liftAt (i : ℕ) : (flags i).lift = (old.evaluation i).lift :=
+    (earlierCut i).1.trans (L.tests.lifts i)
+  have cut (i : ℕ) :
+      PacketTestStartRestriction ((P.reading a' B).test i) (A.test i) (anchor i - W.backstep) (anchor i) :=
+    (earlierCut i).2.on_weaker_request fit ((L.tests.anchors i).trans (add_le_add_right delayed _))
+  have path (i : ℕ) : (A.test i).path = (old.family.test i).path := (earlierCut i).2.path.trans (L.path i)
+  have laterCut (i : ℕ) : (earlier.test i).geometry.commonStart ≤ (A.test i).geometry.commonStart :=
+    (earlier.test i).commonStart_le_weakenCut fit
+  have startB (i : ℕ) : (B.test i).geometry.commonStart ≤ (A.test i).geometry.commonStart := by
+    refine le_trans ?_ (laterCut i)
+    rw [(earlierCut i).2.start, (B.test i).geometry_backstep]
+    exact sub_le_sub_right ((L.tests.anchors i).trans (add_le_add_right delayed _)) _
+  have powers (i : ℕ) : (earlier.test i).geometry.sidePower = power :=
+    (earlierCut i).2.sidePower.trans (L.side_power i)
+  let readingSeed (i : ℕ) := weakenFlag (flags i) fit
+  have marked (i : ℕ) : (readingSeed i).lift = V.mark (earlier.test i).path.freeLog := by
+    change (flags i).lift = _
+    rw [liftAt i, show (earlier.test i).path = (old.family.test i).path from path i]
+    exact held.lifts i
+  obtain ⟨E, rateBounds, tracked, own, grows, far, charges⟩ :=
+    P.trackedRates a' trackedEarlier angularEarlier taylorEarlier lower high powers readingSeed marked
+  have TA : WindowTrackedPath V near A O box :=
+    trackedEarlier.of_later (fun _ => rfl) trackedEarlier.ordinary (fun i => by
+      simpa only [(earlier.test i).geometry_backstep, (A.test i).geometry_backstep]
+        using laterCut i)
+  have transfer (phase : UniformHorizontalPhase B) : UniformHorizontalPhase A :=
+    uniformHorizontalPhase_of_restriction (horizontal phase)
+      (fun i sign j z here => (earlier.test i).weaken_domain_subset fit here)
+      (fun _ => rfl) (fun _ _ _ _ _ => rfl)
+  have goodEarlier : UniformGoodContourPhase earlier := by
+    apply uniformGoodContourPhase_of_restriction L.phase
+    · intro i sign j z here
+      rw [(earlierCut i).2.domains sign j] at here
+      exact here.1
+    · intro i sign j u _
+      exact congrFun ((earlierCut i).2.rooms sign j).2.1 u
+    · intro i
+      rw [(earlierCut i).2.path]
+    · intro i sign j z _
+      exact logarithm_of_same_determination (earlierCut i).2.path (earlierCut i).2.determination sign j z
+  have good : UniformGoodContourPhase A :=
+    uniformGoodContourPhase_of_restriction goodEarlier
+      (fun i sign j z here => (earlier.test i).weaken_domain_subset fit here)
+      (fun _ _ _ _ _ => rfl) (fun _ => rfl) (fun _ _ _ _ _ => rfl)
+  let bounds := RateFamily.bounds rateBounds
+  obtain ⟨controls⟩ := familyControls_of_angular tracked.angular
+  have named : ∀ e ∈ A.threshold.comparisons, e.1 = RateExpression.sinceAnchor ∨
+      ∃ t ∈ old.family.threshold.comparisons, e.1 = t.1 := by
+    intro e used
+    rw [threshold] at used
+    rcases List.mem_append.mp used with mine | rate
+    · rcases List.mem_cons.mp mine with rfl | kept
+      · exact Or.inl rfl
+      · exact Or.inr ⟨e, kept, rfl⟩
+    · have one : CommonFar old.family ⟨[e]⟩ := fun d here => by
+        rw [List.mem_singleton.mp here]
+        exact L.rates e rate
+      exact Or.inr (one.expressions e (List.mem_singleton.mpr rfl))
+  have forward : earlier.UniformClockFreeThresholds := by
+    intro G clockFree names s below
+    obtain ⟨N, ready⟩ := old.forward G clockFree (fun e used => by
+      obtain ⟨t, member, same⟩ := names e used
+      rcases named t member with clock | ⟨d, kept, equal⟩
+      · have free := clockFree e used
+        rw [same, clock] at free
+        exact free.elim
+      · exact ⟨d, kept, same.trans equal⟩) (R.backstep + 1) le_rfl
+    refine ⟨N, fun q late u past => ?_⟩
+    rw [(earlierCut q).2.path, L.path q]
+    refine ready q late u ?_
+    rw [(earlierCut q).2.anchor] at past
+    dsimp only [anchor] at past
+    linarith only [paidBack, below, past]
+  let Q : ScheduledWindowCohort P near a' rate :=
+    { reference := earlier
+      strips := ⟨O, box, trackedEarlier⟩
+      angular := angularEarlier
+      carried := V.carrier_carries.mpr
+        ⟨trackedEarlier.rulesTo, fun i => (powers i).trans_le high, trackedEarlier.references, taylorEarlier⟩
+      flags := flags
+      marks := marked
+      evaluation := E
+      bounds := bounds
+      tracked := tracked
+      forward := forward
+      clock_split := fun e used => by
+        rcases named e used with clock | ⟨t, member, same⟩
+        · exact Or.inr clock
+        · rw [same]
+          exact old.clock_split t member
+      controls := controls
+      anchors_far := (tendsto_atTop_add_const_right _ shift old.anchors_far).congr fun q => (cut q).anchor.symm
+      rate_bound := fun q j u past => by
+        rw [(earlierCut q).2.path, L.path q]
+        apply old.rate q j u
+        rw [(earlierCut q).2.start] at past
+        rw [(old.family.test q).geometry_backstep]
+        dsimp only [anchor] at past
+        linarith only [paidBack, past] }
+  obtain ⟨history, states, recorded⟩ := register Q
+  let Z := Q.select history states
+  have exactZ := Q.exact_select history states
+  refine ⟨Z, exactZ, fun q => ⟨?_, (cut q).anchor, ?_,
+    fun sign j here => ⟨?_, fun u past _ => ?_, fun z here' _ => ?_⟩⟩, fun e used => ?_, ?_, good, transfer,
+    ⟨RateFamily.losses rateBounds, rateBounds.threshold, far, fun _ _ h => h.2.2⟩, ?_, TA, tracked,
+    fun i => ⟨((cut i).sidePower).trans (L.side_power i), (cut i).sideWeight, (cut i).epsilon⟩,
+    (fun q sign j z here => ?_), ⟨rateBounds, rfl, grows⟩, recorded, charges⟩
+  · obtain ⟨s1, s2, s3, s4, s5, s6⟩ := L.tests.path q
+    change SamePacketPath (old.family.test q) (earlier.test q)
+    unfold SamePacketPath
+    rw [(earlierCut q).2.path, (earlierCut q).2.ordinary]
+    exact ⟨s1, s2, s3, s4, s5, s6⟩
+  · exact (own q).trans (liftAt q)
+  · change (A.test q).geometry.epsilon j = _
+    rw [(cut q).epsilon]
+    exact L.tests.angles q j here
+  · change ((A.test q).geometry.room sign j).start < u at past
+    change ((A.test q).geometry.room sign j).good u = _
+    rw [((cut q).rooms sign j).2.1]
+    exact L.tests.contours q sign j here u
+      ((startB q).trans_lt (((A.test q).geometry.common_start sign j).symm.trans_lt past))
+  · change z ∈ ((A.test q).geometry.room sign j).collar at here'
+    rw [(cut q).collars sign j] at here'
+    exact L.collars q sign j here ((B.test q).weaken_collar_subset fit here'.1)
+  · refine ⟨e, ?_, rfl⟩
+    change e ∈ A.threshold.comparisons
+    rw [threshold]
+    exact List.mem_append_left _ (List.mem_cons_of_mem _ used)
+  · refine ⟨(RateExpression.sinceAnchor, 0), ?_, rfl⟩
+    change _ ∈ A.threshold.comparisons
+    rw [threshold]
+    exact List.mem_append_left _ List.mem_cons_self
+  · intro oldClock
+    change ClockValuesAtMost A.threshold 0
+    intro e used isClock
+    rw [threshold] at used
+    rcases List.mem_append.mp used with keep | rates
+    · rcases List.mem_cons.mp keep with rfl | keep
+      · exact le_rfl
+      · exact oldClock e keep isClock
+    · have free := L.rates.clockFree e rates
+      rw [isClock] at free
+      exact free.elim
+  · change z ∈ ((A.test q).geometry.room sign j).domain at here
+    rw [(cut q).domains sign j] at here
+    exact (B.test q).weaken_domain_subset fit here.1
+
+#print axioms ScheduledScalarData.windowAdvance
+
+end Hilbert16.CleanRoom.JointGrowth.ReserveDraft

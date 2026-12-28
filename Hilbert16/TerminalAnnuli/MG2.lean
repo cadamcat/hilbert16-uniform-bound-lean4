@@ -1,0 +1,121 @@
+import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.Subdivision.ScalarForms
+import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.TerminalAnnuli.AnnulusData
+import Hilbert16.TerminalAnnuli.GenLayerArgs
+import Hilbert16.TerminalAnnuli.L3Branch
+import Hilbert16.TerminalAnnuli.L3Factor
+import Hilbert16.TerminalAnnuli.L3GenAtlas
+import Hilbert16.TerminalAnnuli.L3InverseUse
+import Hilbert16.TerminalAnnuli.L3PathODE
+import Hilbert16.TerminalAnnuli.L3ShiftOp
+import Hilbert16.TerminalAnnuli.L3Slow
+import Hilbert16.TerminalAnnuli.L3SlowStraight
+import Hilbert16.TerminalAnnuli.L3Straighten
+import Hilbert16.TerminalAnnuli.L3Zero
+import Hilbert16.TerminalAnnuli.LGGraph
+import Hilbert16.TerminalAnnuli.LitAtlas
+import Hilbert16.TerminalAnnuli.LiteralCharts
+import Hilbert16.TerminalAnnuli.LogAtlas
+import Hilbert16.TerminalAnnuli.LogLayerField
+import Hilbert16.TerminalAnnuli.LogLayerSpec
+import Hilbert16.TerminalAnnuli.MG1
+import Hilbert16.TerminalAnnuli.MixedField
+import Hilbert16.TerminalAnnuli.MxB1
+import Hilbert16.TerminalAnnuli.MxB2
+import Hilbert16.TerminalAnnuli.MxBIdx
+import Hilbert16.TerminalAnnuli.MxBOp
+import Hilbert16.TerminalAnnuli.ShortSys
+/-!
+# Straightened letters with further ties: operation-tie values at letter points
+
+At the system point over a letter base point, the straightened-state ties
+are the straightened states at both ends and the slope tie is the
+straightened slope, whatever the further blocks are.
+-/
+
+noncomputable section
+
+namespace Hilbert16.TerminalAnnuli
+
+open Hilbert16.Blueprint Set Metric
+
+variable {d a : ℕ} {A : PolynomialFieldFamily d a} {P : ScalarIdentityPiece A}
+variable (L0 : LiteralChartPresentation P) {P' : ScalarIdentityPiece A}
+  (hu : LitWitness L0 P')
+variable (i j : Fin L0.count)
+variable {ε : ℝ} (N : AnnulusData P' ε) (Z : L3CellData (shortAtlas L0 hu) N)
+variable (m na : ℕ) {cc : ℕ} {Qc : Fin cc → PrimitiveCall (mgDim L0 hu i j N Z m na)}
+variable (xp : Space (mbP L0 hu N Z)) (e : Space 4)
+
+variable (bi : Space (L0.aux i)) (bj : Space (L0.aux j)) (v : Space (3 + m)) (w : Space (na + 1))
+
+/-- The system point over a base point. -/
+abbrev mgPt : Space (mgDim L0 hu i j N Z m na) :=
+  lgPt L0 i j (mbP L0 hu N Z) (3 + m) na xp e bi bj (mbLg L0 hu i j N Z xp e) v w
+
+theorem mgSPt_left : mgSPt L0 hu i j N Z m na (mgPt L0 hu i j N Z m na xp e bi bj v w) 1 =
+    shiftReal (shortAtlas L0 hu) Z.T i (gleftPt (G := Z.G) (Fin.append xp e)) := by
+  funext c
+  refine Fin.addCases (fun l => ?_) (fun s => ?_) c
+  · simp only [mgSPt, Fin.append_left, lgPt_p]
+    rw [← mb_ordBlk_left L0 hu N Z xp e l]
+    simp only [shiftReal, Fin.append_left]
+  · simp only [mgSPt, Fin.append_right, lgPt_p, lgPt_tie]
+    rw [← mb_chiBlk_left L0 hu N Z xp e, mb_lg1]
+    simp only [shiftReal, Fin.append_right]
+    rfl
+
+theorem mgSPt_right : mgSPt L0 hu i j N Z m na (mgPt L0 hu i j N Z m na xp e bi bj v w) 3 =
+    shiftReal (shortAtlas L0 hu) Z.T j (grightPt (G := Z.G) (Fin.append xp e)) := by
+  funext c
+  refine Fin.addCases (fun l => ?_) (fun s => ?_) c
+  · simp only [mgSPt, Fin.append_left, lgPt_p]
+    rw [← mb_ordBlk_right L0 hu N Z xp e l]
+    simp only [shiftReal, Fin.append_left]
+  · simp only [mgSPt, Fin.append_right, lgPt_p, lgPt_tie]
+    rw [← mb_chiBlk_right L0 hu N Z xp e, mb_lg3]
+    simp only [shiftReal, Fin.append_right]
+    rfl
+
+theorem mgSt_left : (mgStPsi (Qc := Qc) L0 hu i j N Z m na 1).eval (mgPt L0 hu i j N Z m na xp e bi bj v w) =
+    gΥL (G := Z.G) i (Fin.append xp e) := by
+  rw [mgStPsi_eval, mgSPt_left]
+  simp only [lgPt_tie]
+  rw [mb_lg1]
+  exact (l3state_eq (shortAtlas L0 hu) Z.T i (gleftPt (G := Z.G) (Fin.append xp e))).symm
+
+theorem mgSt_right : (mgStPsi (Qc := Qc) L0 hu i j N Z m na 3).eval (mgPt L0 hu i j N Z m na xp e bi bj v w) =
+    gΥR (G := Z.G) j (Fin.append xp e) := by
+  rw [mgStPsi_eval, mgSPt_right]
+  simp only [lgPt_tie]
+  rw [mb_lg3]
+  exact (l3state_eq (shortAtlas L0 hu) Z.T j (grightPt (G := Z.G) (Fin.append xp e))).symm
+
+theorem mgYs_eq : mgYs L0 hu i j N Z m na (mgPt L0 hu i j N Z m na xp e bi bj v w) =
+    gYsL Z.G i Z.L (l3aq (shortAtlas L0 hu) N) (Fin.append xp e) := by
+  funext s
+  have hst := mgSt_left (Qc := (Fin.elim0 : Fin 0 → PrimitiveCall (mgDim L0 hu i j N Z m na)))
+    L0 hu i j N Z m na xp e bi bj v w
+  rw [mgStPsi_eval] at hst
+  simp only [lgPt_tie] at hst
+  simp only [mgYs, gYsL, lgPt_p, lgPt_tie]
+  rw [mb_gchi, ← hst, mb_lg0, ← Real.exp_add]
+  congr 2
+  ring
+
+theorem mgPhat_eq : (mgPhatPsi (Qc := Qc) L0 hu i j N Z m na).eval (mgPt L0 hu i j N Z m na xp e bi bj v w) =
+    gPhat Z.G i Z.T Z.L (l3aq (shortAtlas L0 hu) N) (Fin.append xp e) := by
+  rw [mgPhatPsi_eval, mgYs_eq]
+  simp only [lgPt_p]
+  have hord : (fun l => xp (mbLO L0 hu N Z l)) = gord (G := Z.G) (Fin.append xp e) := by
+    funext l; rw [mb_gord]
+  rw [hord, bOp_bArg, ← mb_gA L0 hu N Z xp e]
+  simp only [gPhat, gBhat, gXsL, complexifyLinear_apply]
+  rfl
+
+#print axioms mgPhat_eq
+
+end Hilbert16.TerminalAnnuli

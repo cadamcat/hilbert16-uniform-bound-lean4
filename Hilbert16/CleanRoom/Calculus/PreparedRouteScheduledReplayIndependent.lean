@@ -1,0 +1,103 @@
+import Hilbert16.Blueprint.Elimination.PacketCharts
+import Hilbert16.Blueprint.ExponentCoordinates
+import Hilbert16.Blueprint.FlagCalculus.Positive.PacketOrdinaryInput
+import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.Blueprint.PacketData
+import Hilbert16.Blueprint.Systems
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledBoundedQuotient
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledChronology
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledNearSamples
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRatioGraph
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRecordColumn
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayAllColumns
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayComparisonInput
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayDiscrepancy
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayEndpoint
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayFeedback
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayInvert
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLift
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLower
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayLowerBounds
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayPair
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplaySquareRoom
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayTangent
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledReplayWidthAgreement
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledRetentionCore
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledSourceFilter
+import Hilbert16.CleanRoom.Calculus.PreparedRouteScheduledTransverseInput
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRecorded
+import Hilbert16.CleanRoom.Calculus.ScheduledPreparedRouteLaws
+import Hilbert16.CleanRoom.Root
+import Hilbert16.Retest.PrefixSupport
+/-! # Placement with a new independent parameter -/
+
+set_option autoImplicit false
+noncomputable section
+
+variable [Hilbert16.CleanRoom.ScheduledRecords]
+
+namespace Hilbert16.CleanRoom.Route.ScheduledComparedLift
+
+open Filter Set Metric Hilbert16.Blueprint Hilbert16.Blueprint.Elimination
+open Hilbert16.CleanRoom.JointGrowth.LaterWordsDraft
+open scoped Topology
+
+variable {T : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
+  {P : RealPacketField T F n b} {A : PacketRegimeWitness P.core} {source : RootCertificate P A}
+  {D E : ScheduledPreparedEndpoint source}
+
+open Hilbert16.Retest Hilbert16.FlagSequences Hilbert16.EliminationCharts
+
+variable {p : ScheduledPreparedPosition source (E.n+E.k)}
+  {w : Fin (p.before.d+1)} {extra order target : ℕ} {X : ScheduledTransverseInput p.before D w extra}
+  {ν : FlagExponent D.m} {r : Space D.n → ℝ} {s : ℕ → ℕ}
+  (R : ScheduledComparedLift E D p X ν r s order target)
+
+open ContinuousLinearMap
+
+variable {q d : ℕ}
+
+namespace Lower
+
+variable {R} (B : Lower E p q)
+
+theorem independent_placement (R : ScheduledComparedLift E D p X ν r s order target)
+    (member : p ∈ E.path) (orderPos : 1 ≤ order)
+    (form : ScheduledRatio r) (formation : ScheduledPreparedFormationOn source) (positive : 0 < ν)
+    (calibrated : ∀ a, scheduledSamples D (X.slot w) a =
+      r (packetOrdinaryInput (D.anchors.point a)) * D.field.monomial ν (D.anchors.point a))
+    (direction : Space (D.n+D.k))
+    (bound : ‖direction‖ ≤ 1) (axis : direction (Fin.castAdd D.k X.axis) = 0)
+    (fresh : ∀ i, retainedRow p i → direction (row X i) = 0)
+    {c : ℝ} (pos : 0 < c)
+    (direct : ∀ᶠ y in D.sourceFilter,
+      c * D.field.monomial ν y ≤ |fderiv ℝ (ScheduledRatio.amplitude D ν r) y direction|)
+    {ρ : ℕ → ℝ} {N t : ℕ} (depth : target = (4*N+4+t) + 4*N)
+    (conditioned : B.Conditioned ρ N)
+    (limit : Tendsto (fun a => R.referenceWidth a / ρ (R.pair.clock a)) atTop (𝓝 1))
+    (exactRef : ∀ a, R.ReferenceError a 0) :
+    ∃ (d : ℕ) (C : R.Coordinates q d), C.Frozen ∧ C.lower = B.rows ∧
+      C.direct = direction ∧ (∀ v, R.pair.input (C.includeInputs v) = B.vary v.1) ∧
+      ∃ (L : ℝ) (y : ℕ → Space (R.result.n+R.result.k)), 0 < L ∧ R.result.NearSamples id y ∧
+        ∀ᶠ a in atTop, C.Corrected (4*N+1) t L a (y a) := by
+  obtain ⟨d, C, fixed, rows, dir, zero, independent⟩ :=
+    B.extend R member direction bound axis fresh
+  have accepted : ∀ᶠ a in atTop, 0 ≤ (0:ℝ) ∧ 0 ≤ R.referenceWidth a ∧ R.ReferenceError a 0 :=
+    Eventually.of_forall fun a => ⟨le_rfl, (Real.exp_pos _).le, exactRef a⟩
+  have compare := (R.calibrated_gap member form formation positive calibrated (by omega)
+    (ε := fun _ => 0) accepted).1
+  have trial : Tendsto (fun a => R.trialWidth a / ρ (R.pair.clock a)) atTop (𝓝 1) := by
+    have product := compare.mul limit
+    rw [one_mul] at product
+    exact product.congr fun a => div_mul_div_cancel₀ (show R.referenceWidth a ≠ 0 from (Real.exp_pos _).ne')
+  obtain ⟨K, lower⟩ := B.transfer C rows independent zero conditioned trial (4*N+4+t)
+  refine ⟨d, C, fixed, rows, dir, independent, ?_⟩
+  apply C.placement member orderPos fixed form formation positive calibrated pos
+    (M := 0) le_rfl depth (by rw [dir]; exact direct) lower (ε := fun _ => 0) accepted
+  exact Eventually.of_forall fun _ => (zero_mul _).symm.le
+
+end Lower
+
+#print axioms Lower.independent_placement
+
+end Hilbert16.CleanRoom.Route.ScheduledComparedLift

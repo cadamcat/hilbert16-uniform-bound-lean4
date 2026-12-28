@@ -1,0 +1,1306 @@
+import Mathlib.RingTheory.HahnSeries.Summable
+import Mathlib.Analysis.Asymptotics.Lemmas
+import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Topology.Algebra.Monoid
+import Mathlib.Topology.Order.LiminfLimsup
+import Mathlib.Algebra.Polynomial.FieldDivision
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import Mathlib.Data.Nat.Pairing
+import Mathlib.Topology.MetricSpace.ProperSpace
+import Mathlib.Topology.UniformSpace.HeineCantor
+import Batteries.Tactic.OpenPrivate
+import Mathlib.Analysis.Analytic.IteratedFDeriv
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+import Mathlib.Analysis.Calculus.TangentCone.Real
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import Mathlib.Topology.LocallyConstant.Basic
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.Deriv.Pi
+import Mathlib.Topology.Algebra.Module.Equiv
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.Analysis.Calculus.Deriv.AffineMap
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Analysis.Calculus.FDeriv.Comp
+import OAI.Analysis.SymmetricDomains.Vector
+import Mathlib.Order.Interval.Finset.Fin
+import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Order.Filter.AtTopBot.Finite
+import Mathlib.Data.Nat.Nth
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Topology.MetricSpace.Sequences
+import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Logic.Equiv.Fintype
+import Mathlib.Analysis.Convex.Segment
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.Deriv.ZPow
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.Calculus.IteratedDeriv.WithinZpow
+import Mathlib.Analysis.Calculus.Deriv.Inverse
+import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Order.ConditionallyCompleteLattice.Basic
+import Mathlib.Topology.Order.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Topology.Order.Compact
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import Mathlib.Analysis.Normed.Group.Constructions
+import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Data.Finset.Sort
+import Mathlib.Analysis.Normed.Operator.NormedSpace
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Finset.Prod
+import Mathlib.Data.Fin.Embedding
+import Mathlib.Topology.Sequences
+import Mathlib.Topology.MetricSpace.Bounded
+import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Topology.Algebra.Module.Multilinear.Topology
+import Mathlib.Analysis.Calculus.FDeriv.Congr
+import Mathlib.Analysis.Complex.Norm
+import Mathlib.Data.Fin.Tuple.Embedding
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Pi
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Order.Preorder.Finite
+import Mathlib.Analysis.SpecialFunctions.PolynomialExp
+import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+import Mathlib.Algebra.Group.Pointwise.Set.Basic
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Order.Fin.Basic
+import Mathlib.Data.Finset.Max
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Order.WellFoundedSet
+import Mathlib.Analysis.Complex.Liouville
+import Mathlib.Analysis.Complex.RealDeriv
+import Mathlib.Data.List.Sort
+import Mathlib.Order.Filter.Finite
+import Mathlib.Analysis.Normed.Operator.Bilinear
+import Mathlib.Topology.MetricSpace.ProperSpace.Real
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+import Mathlib.Data.Fintype.Card
+import Mathlib.Order.Interval.Set.Basic
+import Mathlib.Tactic
+import Hilbert16.AdditiveA.ChargeDispersal
+import Hilbert16.AdditiveA.DispersalPieces
+import Hilbert16.AdditiveA.Pending.ChargePrefixData
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.DiscardedFreeJets
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.RealNormalization
+import Hilbert16.AnalyticOperations.Pending.PacketCoreCompiler.VariationSaturation
+import Hilbert16.Blueprint.AffineOrdinaryInputs
+import Hilbert16.Blueprint.ComplexFiniteJet
+import Hilbert16.Blueprint.ComplexGermAdapter
+import Hilbert16.Blueprint.ComplexGerms
+import Hilbert16.Blueprint.Controls
+import Hilbert16.Blueprint.Elimination.CommonFlags
+import Hilbert16.Blueprint.Elimination.ExactZeroChartRecord
+import Hilbert16.Blueprint.Elimination.FlagRefinement
+import Hilbert16.Blueprint.Elimination.NearJets
+import Hilbert16.Blueprint.Elimination.PacketCharts
+import Hilbert16.Blueprint.Elimination.RecordCharts
+import Hilbert16.Blueprint.Elimination.RetestableDerivativeCoordinate
+import Hilbert16.Blueprint.Elimination.RetestablePullback
+import Hilbert16.Blueprint.Elimination.SourceData
+import Hilbert16.Blueprint.Elimination.StableNormalizationWitness
+import Hilbert16.Blueprint.ExponentCoordinates
+import Hilbert16.Blueprint.FamilyThresholdEvents
+import Hilbert16.Blueprint.FlagCalculus.AdmittedGraphSamples
+import Hilbert16.Blueprint.FlagCalculus.AffineSourceEvaluation
+import Hilbert16.Blueprint.FlagCalculus.AmbientSourceCoverage
+import Hilbert16.Blueprint.FlagCalculus.AngularSampleHeights
+import Hilbert16.Blueprint.FlagCalculus.BackgroundCutTransfer
+import Hilbert16.Blueprint.FlagCalculus.BackgroundReevaluation
+import Hilbert16.Blueprint.FlagCalculus.BackstepRequests
+import Hilbert16.Blueprint.FlagCalculus.BoundedOrdinaryRooms
+import Hilbert16.Blueprint.FlagCalculus.CompleteInterpolation
+import Hilbert16.Blueprint.FlagCalculus.CompleteOriginalTrials
+import Hilbert16.Blueprint.FlagCalculus.ComplexPathLifts
+import Hilbert16.Blueprint.FlagCalculus.DemandItemFits
+import Hilbert16.Blueprint.FlagCalculus.Differentiation
+import Hilbert16.Blueprint.FlagCalculus.FiniteSourcePlans
+import Hilbert16.Blueprint.FlagCalculus.FiniteTrialAccess
+import Hilbert16.Blueprint.FlagCalculus.FirstLeaf
+import Hilbert16.Blueprint.FlagCalculus.FirstLeafData
+import Hilbert16.Blueprint.FlagCalculus.ForwardEligibility
+import Hilbert16.Blueprint.FlagCalculus.FrameInputs
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.FrameLibraryData
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePlannedSeeds
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.FramePolynomialPacket
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.PreparedScaleLossTransport
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeedRecipe
+import Hilbert16.Blueprint.FlagCalculus.FramePackage.SeededFrameAtom
+import Hilbert16.Blueprint.FlagCalculus.FrameSeedWindow
+import Hilbert16.Blueprint.FlagCalculus.FreeRuleAvailability
+import Hilbert16.Blueprint.FlagCalculus.GraphCoordinates
+import Hilbert16.Blueprint.FlagCalculus.ImplicitCoefficientTailsData
+import Hilbert16.Blueprint.FlagCalculus.ImplicitGraphPacketData
+import Hilbert16.Blueprint.FlagCalculus.ImplicitTailLibrary
+import Hilbert16.Blueprint.FlagCalculus.InterpolantRealBounds
+import Hilbert16.Blueprint.FlagCalculus.InterpolationTests
+import Hilbert16.Blueprint.FlagCalculus.Isolation
+import Hilbert16.Blueprint.FlagCalculus.JointTrialAccess
+import Hilbert16.Blueprint.FlagCalculus.LaterTailAtlas
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphFunctions
+import Hilbert16.Blueprint.FlagCalculus.LiftedGraphPullback
+import Hilbert16.Blueprint.FlagCalculus.LiftedImplicitGraphsData
+import Hilbert16.Blueprint.FlagCalculus.LocalTubeSheets
+import Hilbert16.Blueprint.FlagCalculus.LooseEvaluation
+import Hilbert16.Blueprint.FlagCalculus.OneScaleGeometryCompletion
+import Hilbert16.Blueprint.FlagCalculus.OneScalePathIdentity
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryBackgrounds
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorControl
+import Hilbert16.Blueprint.FlagCalculus.OrdinaryTaylorData
+import Hilbert16.Blueprint.FlagCalculus.OverlayRequests
+import Hilbert16.Blueprint.FlagCalculus.OwningRoomsData
+import Hilbert16.Blueprint.FlagCalculus.OwningSupportBridge
+import Hilbert16.Blueprint.FlagCalculus.PacketEvaluationRecovery
+import Hilbert16.Blueprint.FlagCalculus.PacketSourceCoverage
+import Hilbert16.Blueprint.FlagCalculus.PacketStartRestriction
+import Hilbert16.Blueprint.FlagCalculus.PathEstimateWitness
+import Hilbert16.Blueprint.FlagCalculus.PathsData
+import Hilbert16.Blueprint.FlagCalculus.PlannedPacketEstimates
+import Hilbert16.Blueprint.FlagCalculus.PrefixLimits
+import Hilbert16.Blueprint.FlagCalculus.PreparationKeepsHeld
+import Hilbert16.Blueprint.FlagCalculus.PreparedEvaluations
+import Hilbert16.Blueprint.FlagCalculus.PreparedJoinData
+import Hilbert16.Blueprint.FlagCalculus.PreparedWeakening
+import Hilbert16.Blueprint.FlagCalculus.PreparedWeakeningData
+import Hilbert16.Blueprint.FlagCalculus.ProbeFamilies
+import Hilbert16.Blueprint.FlagCalculus.RawTaylorFibers
+import Hilbert16.Blueprint.FlagCalculus.RawTaylorSupport
+import Hilbert16.Blueprint.FlagCalculus.RealSubrooms
+import Hilbert16.Blueprint.FlagCalculus.RepresentativeProjections
+import Hilbert16.Blueprint.FlagCalculus.ScalarGraphPacketsData
+import Hilbert16.Blueprint.FlagCalculus.ScalarGraphSources
+import Hilbert16.Blueprint.FlagCalculus.Sequences
+import Hilbert16.Blueprint.FlagCalculus.SourceCapabilities
+import Hilbert16.Blueprint.FlagCalculus.SourceMargins
+import Hilbert16.Blueprint.FlagCalculus.SourceTuples
+import Hilbert16.Blueprint.FlagCalculus.SourceTuplesBase
+import Hilbert16.Blueprint.FlagCalculus.SourcesData
+import Hilbert16.Blueprint.FlagCalculus.StartRestrictedGeometry
+import Hilbert16.Blueprint.FlagCalculus.TailAtlasWitness
+import Hilbert16.Blueprint.FlagCalculus.TransitionOrigins
+import Hilbert16.Blueprint.FlagCalculus.TrialAccess
+import Hilbert16.Blueprint.FlagCalculus.TrialBackgroundControls
+import Hilbert16.Blueprint.FlagCalculus.TrialReference
+import Hilbert16.Blueprint.FlagCalculus.TubeComparison
+import Hilbert16.Blueprint.FlagCalculus.UnitSourceBounds
+import Hilbert16.Blueprint.FlagCalculus.UniversalTrialFamilies
+import Hilbert16.Blueprint.FlagCalculus.ZeroTargets
+import Hilbert16.Blueprint.FlagCalculus.ZeroTrees
+import Hilbert16.Blueprint.FlagChartFrame
+import Hilbert16.Blueprint.FlagGeometry
+import Hilbert16.Blueprint.FrameOverlay
+import Hilbert16.Blueprint.FreeRuleData
+import Hilbert16.Blueprint.HeightSelection
+import Hilbert16.Blueprint.Matching.AbsoluteZeros
+import Hilbert16.Blueprint.Matching.ContextSources
+import Hilbert16.Blueprint.Matching.FreeRecovery
+import Hilbert16.Blueprint.Matching.JetLifts.BoundedTerminalJetCorner
+import Hilbert16.Blueprint.Matching.ReferenceCoverage
+import Hilbert16.Blueprint.Matching.UnboundedRecords.DivergentTerminalGraph
+import Hilbert16.Blueprint.Matching.UnboundedRecords.TerminalRawPacketData
+import Hilbert16.Blueprint.NumericalColumn.CommonColumns
+import Hilbert16.Blueprint.NumericalColumn.CrossLossEvent
+import Hilbert16.Blueprint.OrdinaryCoordinateTuples
+import Hilbert16.Blueprint.OrdinaryInputs
+import Hilbert16.Blueprint.PacketCoefficients
+import Hilbert16.Blueprint.PacketData
+import Hilbert16.Blueprint.PacketFormulas
+import Hilbert16.Blueprint.PacketNonvacuity
+import Hilbert16.Blueprint.PacketRealizations
+import Hilbert16.Blueprint.PacketTests
+import Hilbert16.Blueprint.Pending.AnchorAboveBackstep
+import Hilbert16.Blueprint.Pending.AnchorJetsLinear
+import Hilbert16.Blueprint.Pending.BackstepFamilyBounds
+import Hilbert16.Blueprint.Pending.ChartFrameLibraryEstimates
+import Hilbert16.Blueprint.Pending.CompleteOrdinaryAllScales
+import Hilbert16.Blueprint.Pending.ControlledPacketStartRestriction
+import Hilbert16.Blueprint.Pending.DifferentiatedBoundsStartRestriction
+import Hilbert16.Blueprint.Pending.EvaluationGeometryRestriction
+import Hilbert16.Blueprint.Pending.ExponentialProfileWindow
+import Hilbert16.Blueprint.Pending.GlobalFreeRuleTransport
+import Hilbert16.Blueprint.Pending.IndependentAnchorDivergence
+import Hilbert16.Blueprint.Pending.InterpolantDerivBound
+import Hilbert16.Blueprint.Pending.LabelGrowthShape
+import Hilbert16.Blueprint.Pending.LabelGrowthStartRestriction
+import Hilbert16.Blueprint.Pending.NewLabelDomains
+import Hilbert16.Blueprint.Pending.OrdinaryAnchorProfileTransport
+import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftCompare
+import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftSameGeometry
+import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftStrip
+import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftSubRooms
+import Hilbert16.Blueprint.Pending.OrdinaryRoomDriftVertical
+import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthBound
+import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthCompare
+import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthSameGeometry
+import Hilbert16.Blueprint.Pending.OrdinaryRoomGrowthSubRooms
+import Hilbert16.Blueprint.Pending.PacketEvaluationStartRestriction
+import Hilbert16.Blueprint.Pending.PacketStartRestriction
+import Hilbert16.Blueprint.Pending.SourceDecompositionStartRestriction
+import Hilbert16.Blueprint.Pending.TransitionWindowDomainsFinite
+import Hilbert16.Blueprint.PrimitiveFieldRetest
+import Hilbert16.Blueprint.PrimitiveFlags
+import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.RealLiftDifferentiatedCopies
+import Hilbert16.Blueprint.RealLiftFields
+import Hilbert16.Blueprint.RealLiftFullData
+import Hilbert16.Blueprint.RealLiftGrowthCopies
+import Hilbert16.Blueprint.RealLiftReselection
+import Hilbert16.Blueprint.RealPacketConstructors
+import Hilbert16.Blueprint.RequestShape
+import Hilbert16.Blueprint.RetestCoordinates
+import Hilbert16.Blueprint.RetestableFields
+import Hilbert16.Blueprint.SeparationResults
+import Hilbert16.Blueprint.SourceControlledBounds
+import Hilbert16.Blueprint.SourceLossOperations
+import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.TaylorRetest
+import Hilbert16.Blueprint.Terminal.AtomicExpressions
+import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.Blueprint.TestedSheets
+import Hilbert16.BoxKernels.StableRoom.Kernel
+import Hilbert16.ChildIsolation.FiniteBudget
+import Hilbert16.EliminationCenterPackages.Pending.CommonRefinement
+import Hilbert16.EliminationCenterPackages.Pending.FlagMonomialDecay
+import Hilbert16.EliminationCenterPackages.Pending.IteratedFDerivPartials
+import Hilbert16.EliminationCenterPackages.Pending.MonomialCertifiedRebaseDomains
+import Hilbert16.EliminationCenterPackages.Pending.MonomialCertifiedStartRestrictions
+import Hilbert16.EliminationCenterPackages.Pending.MonomialCertifiedStartRestrictions.TestComparison
+import Hilbert16.EliminationCenterPackages.Pending.PolynomialCertifiedStartRestrictions
+import Hilbert16.EliminationCenterPackages.Pending.TaylorBound
+import Hilbert16.EliminationCenters.PacketDomains
+import Hilbert16.EliminationCharts.AdjustedPacketBackgrounds
+import Hilbert16.EliminationCharts.BackgroundEvaluation
+import Hilbert16.EliminationCharts.BackgroundSaturation
+import Hilbert16.EliminationCharts.FinitePacketRequestProof
+import Hilbert16.EliminationCharts.FullReplayJets
+import Hilbert16.EliminationCharts.ImplicitGraphScales
+import Hilbert16.EliminationCharts.OrdinaryRequestRooms
+import Hilbert16.EliminationCharts.PacketOrdinaryFlags
+import Hilbert16.EliminationCharts.PacketPerturbationRegimes
+import Hilbert16.EliminationCharts.PacketPerturbations
+import Hilbert16.EliminationCharts.PacketReferenceTargets
+import Hilbert16.EliminationCharts.PacketRestrictionComposition
+import Hilbert16.EliminationCharts.ReplayGenerators
+import Hilbert16.EliminationCharts.ReplayWordJets
+import Hilbert16.EliminationCharts.SegmentTaylor
+import Hilbert16.EliminationCharts.TaylorWordErrors
+import Hilbert16.EliminationNormalization.LeadingNormalization
+import Hilbert16.EliminationNumerics.Basic
+import Hilbert16.EliminationNumerics.Blocks
+import Hilbert16.EliminationNumerics.InverseDerivatives
+import Hilbert16.EliminationNumerics.LocalInverse
+import Hilbert16.EliminationNumerics.MonomialTools
+import Hilbert16.EliminationNumerics.Monomials
+import Hilbert16.EliminationNumerics.QuantitativeInverse
+import Hilbert16.ExactZeroCharts.CentralLift
+import Hilbert16.ExactZeroCharts.FlagSubsequence
+import Hilbert16.ExponentialMonomial.DisplayedCore
+import Hilbert16.ExponentialMonomial.DisplayedFamilyGrowth
+import Hilbert16.ExponentialMonomial.DisplayedSources
+import Hilbert16.ExponentialMonomial.MonomialOutputBounds
+import Hilbert16.ExponentialMonomial.MonomialPacket
+import Hilbert16.ExponentialMonomial.Pending.DisplayedFactorDemandGrowth
+import Hilbert16.ExponentialMonomial.Pending.DisplayedFactorLabelGrowth
+import Hilbert16.ExponentialMonomial.Pending.DisplayedTransitionBound.PositiveCoefficientCongruence
+import Hilbert16.ExponentialMonomial.Pending.TaylorCoefficientProductCongruence
+import Hilbert16.ExponentialMonomial.Pending.TaylorExpansionCoefficientStability
+import Hilbert16.ExponentialMonomial.Pending.TerminalTaylorValues
+import Hilbert16.ExponentialMonomial.SourceControls.MonomialPacket
+import Hilbert16.ExponentialMonomial.SourceControls.PacketData
+import Hilbert16.ExponentialMonomial.TaylorCoefficientData
+import Hilbert16.ExponentialMonomial.TaylorFormal
+import Hilbert16.ExponentialMonomial.TaylorTree
+import Hilbert16.FlagContours.Contour
+import Hilbert16.FlagContours.Geometry
+import Hilbert16.FlagContours.PhaseRoot
+import Hilbert16.FlagContours.Pointwise
+import Hilbert16.FlagContours.Regime
+import Hilbert16.FlagContours.Room
+import Hilbert16.FlagContours.SideDeriv
+import Hilbert16.FlagContours.Slice
+import Hilbert16.FlagContours.Trig
+import Hilbert16.FlagPaths.AffineSum
+import Hilbert16.FlagPaths.CapThreshold
+import Hilbert16.FlagPaths.CxGood
+import Hilbert16.FlagPaths.DerivBounds
+import Hilbert16.FlagPaths.RealBlockEnd
+import Hilbert16.FlagPaths.RealBoundaryChain
+import Hilbert16.FlagPaths.RealCap
+import Hilbert16.FlagPaths.RealCapJets
+import Hilbert16.FlagPaths.RealClasses
+import Hilbert16.FlagPaths.TaylorPoly
+import Hilbert16.FlagPaths.TowerCompare
+import Hilbert16.FlagPaths.Uniform
+import Hilbert16.FlagSequences.BackgroundEnvelope
+import Hilbert16.FlagSequences.BackgroundStability
+import Hilbert16.FlagSequences.ExtensionTransport
+import Hilbert16.FlagSequences.FlagOperations
+import Hilbert16.FlagSequences.FreeBackgroundCut
+import Hilbert16.FlagSequences.FreeScaleInsertion
+import Hilbert16.FlagSequences.HeightBlockOrder
+import Hilbert16.FlagSequences.HeightDecisions
+import Hilbert16.FlagSequences.InitialPromotion
+import Hilbert16.FlagSequences.LogRelations
+import Hilbert16.FlagSequences.OrdinaryRemoval
+import Hilbert16.FlagSequences.RelationReplacement
+import Hilbert16.FlagSequences.SuffixAffine
+import Hilbert16.FrameMaps.FiniteMapDomainPreparation
+import Hilbert16.FramePolynomial.Atom
+import Hilbert16.FramePolynomial.CanonicalJoint
+import Hilbert16.FramePolynomial.ContextSourceCut
+import Hilbert16.FramePolynomial.FinitePayloadLibraryData
+import Hilbert16.FramePolynomial.LiteralLibraryRecipes
+import Hilbert16.FramePolynomial.PayloadCommonProduction
+import Hilbert16.FramePolynomial.PayloadCore
+import Hilbert16.FramePolynomial.PayloadLawSupplier
+import Hilbert16.FramePolynomial.PayloadPacketOfData
+import Hilbert16.FramePolynomial.Pending.ChartRoomContinuation
+import Hilbert16.FramePolynomial.Pending.CutoffJetAgreement
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.GrowthTransport
+import Hilbert16.FramePolynomial.Pending.FramePolyJoint.Request
+import Hilbert16.FramePolynomial.Pending.LabelGrowthReindex
+import Hilbert16.FramePolynomial.Plan
+import Hilbert16.FramePolynomial.PreparationDomainPullbacksDef
+import Hilbert16.FramePolynomial.RequestBoundsRestriction
+import Hilbert16.ImplicitRoots.InterpolationFamily
+import Hilbert16.ImplicitRoots.InterpolationFunctions
+import Hilbert16.ImplicitRoots.InterpolationScheme
+import Hilbert16.ImplicitRoots.RealBranch
+import Hilbert16.ImplicitRoots.RealJetBridge
+import Hilbert16.ImplicitRoots.RealJets
+import Hilbert16.IndependentDerivatives.Assembly
+import Hilbert16.IndependentDerivatives.Pending.BaseItemBudget
+import Hilbert16.IndependentDerivatives.Pending.BaseItemNhds
+import Hilbert16.IndependentDerivatives.SourceControls.FreeTail
+import Hilbert16.InversePackets.ImplicitTrial.BackgroundTailData.Transport
+import Hilbert16.InversePackets.ImplicitTrial.FullPacketTailData
+import Hilbert16.InversePackets.ImplicitTrial.OriginalRawChildTail.Bounds
+import Hilbert16.InversePackets.ImplicitTrial.OriginalRawChildTail.Loss
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Affine.Tests
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.AffineTransport.SelectedCoefficients
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.AdditiveRawBranches
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.CompactRange
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.EvaluationRestriction
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.Family
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.FrameBackgrounds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.ControlledResponse.PlannedCuts
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.DeterminationSampleValues
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.EntireFreePath
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FlagAtomBranch
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FrameEvaluation
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FreeLogBranch
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.FreeReferencePath
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalCapReferences
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.GlobalUncappedReferences
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.InterpolantPath
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.LeftCompleteReferences
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.OriginalFamilyIdentification
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.OriginalSelectedCertificate
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.PathRetagging
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.PrimitiveRawBranches
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.RetainedTerminalEvaluation
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.SamePathLocal
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.StripBackgrounds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.ChartData.TerminalBackgroundDomains.Evaluation
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.CutoffSamples
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.LiftSamples
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneAvailability
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneEstimates
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardSourceRebase
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneForwardSuccessors
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneFullAdmission
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneLiftReadiness
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneReadiness
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneSourceData
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.MonotoneSourcePlan
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RestrictedDifferentiatedBounds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RetainedLiftEvaluation
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.RootSources
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceIntersection
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceResponseBounds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Derivative.SourceRestrictedData
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.DerivativeTransport.Overlay
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.EvaluationRooms
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.ForwardGrowth
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.PolynomialTransport.Inputs
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.AdmittedTrialModulus
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.AdmittedTrials
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CanonicalRoom
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.CappedBumpInputs
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FarStart
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomBounds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.FullRoomWeakening
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.GrowthBounds
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.InterpolationReady
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedOutput
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.PlannedPreparation
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.Readiness
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.RealReferences
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.RequestUnion
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.ResponseTaylorControl
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.SelectedFormula
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Preparation.UniversalInterpolantModulus
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.ComplexSupply.Restriction
+import Hilbert16.InversePackets.Pending.RetainedInverseTransportPullback.DatumEstimates.Records
+import Hilbert16.LocalElimination.Recipe.SmallerBase
+import Hilbert16.LocalElimination.Source.AtomicPayloadLawSupplier
+import Hilbert16.LocalElimination.Source.AtomicResidualContextSupply
+import Hilbert16.LocalElimination.Source.ForwardRoomIntersection
+import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.NestedContinuationGeometry
+import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedEvaluation
+import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputReady
+import Hilbert16.LocalElimination.Source.Pending.ChartReplay.InitialCore.Laws.RetainedInputRooms
+import Hilbert16.LocalElimination.Source.Pending.ChartReplay.PolynomialData.Core
+import Hilbert16.LocalElimination.Source.TerminalScalarParent
+import Hilbert16.LocalElimination.TestLaws
+import Hilbert16.MixedLayers.Pending.PacketTestControlsBackground
+import Hilbert16.OneRateLayers.ChartDispersal
+import Hilbert16.OneRateLayers.ChartFrame
+import Hilbert16.OneRateLayers.ChartRoomsOfEvaluation
+import Hilbert16.OneRateLayers.FlagChart
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyRebaseDomains
+import Hilbert16.OneRateLayers.PathSupply.CertifiedFamilyStartRestrictions
+import Hilbert16.OneRateLayers.PathSupply.ChartEvaluation
+import Hilbert16.OneRateLayers.PathSupply.ChartRooms
+import Hilbert16.OneRateLayers.PathSupply.Context
+import Hilbert16.OneRateLayers.PathSupply.Continuation
+import Hilbert16.OneRateLayers.PathSupply.FreeRuleStateData
+import Hilbert16.OneRateLayers.PathSupply.PathStart
+import Hilbert16.OneRateLayers.PathSupply.Pending.BandCompatibleConst
+import Hilbert16.OneRateLayers.PathSupply.Pending.ChartBackgroundDefect
+import Hilbert16.OneRateLayers.PathSupply.Pending.ChartFamilyEvaluation
+import Hilbert16.OneRateLayers.PathSupply.Pending.ChartPathDerivBound
+import Hilbert16.OneRateLayers.PathSupply.Pending.ContinuableClosed
+import Hilbert16.OneRateLayers.PathSupply.Pending.EvalCongr
+import Hilbert16.OneRateLayers.PathSupply.Pending.FlagLogJoint
+import Hilbert16.OneRateLayers.PathSupply.Pending.GeometryChartCut
+import Hilbert16.OneRateLayers.PathSupply.Pending.JetCongr
+import Hilbert16.OneRateLayers.PathSupply.Pending.LateOrdinaryTest
+import Hilbert16.OneRateLayers.PathSupply.Pending.PathSupplyFreeRules
+import Hilbert16.OneRateLayers.PathSupply.Pending.PathThreshold
+import Hilbert16.OneRateLayers.PathSupply.Pending.SeedSupplyFreeRules
+import Hilbert16.OneRateLayers.PathSupply.Pending.SingleTestFamily
+import Hilbert16.OneRateLayers.PathSupply.Pending.StartRestrictedFamilyControls
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeAimedTests
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.BackgroundLowerOrder
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeContinueFamily.ExpDominates
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreePacketData
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedFreeProbeTests
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedStateContinueRetained
+import Hilbert16.OneRateLayers.PathSupply.Pending.SuppliedTestStartRestriction
+import Hilbert16.OneRateLayers.PathSupply.RetainedContours
+import Hilbert16.OneRateLayers.PathSupply.SeedBackgrounds
+import Hilbert16.OneRateLayers.PathSupply.SeedFamilyData
+import Hilbert16.OneRateLayers.Pending.AtlasRegime
+import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Plan
+import Hilbert16.OneRateLayers.Pending.ChartDispersalRestrict.Transport
+import Hilbert16.OneRateLayers.Pending.ChartReevaluationExists
+import Hilbert16.OneRateLayers.Pending.CompactComplexExtension
+import Hilbert16.OneRateLayers.Pending.FlagChartExtensionExists
+import Hilbert16.OneRateLayers.Pending.FlagLogDependent
+import Hilbert16.OneRateLayers.Pending.FlagLogFree
+import Hilbert16.OneRateLayers.Pending.FlagLogUnique
+import Hilbert16.OneRateLayers.Pending.FlagScalePerturb
+import Hilbert16.OneRateLayers.Pending.FlagScalesInput
+import Hilbert16.OneRateLayers.Pending.PrefixLeadModulus.ReferenceBounds
+import Hilbert16.OneRateLayers.Pending.PrimaryVerticalThreshold.Derivative
+import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.CoverageCut
+import Hilbert16.OneRateLayers.Pending.SameFamilyPlannedFrom.Restriction
+import Hilbert16.OneRateLayers.PlanRoom
+import Hilbert16.OneRateLayers.PlanTaylorOrder
+import Hilbert16.OneRateLayers.Stable.Pending.StablePassageExists
+import Hilbert16.OrdinaryPacketPackages.Affine.Anchors
+import Hilbert16.OrdinaryPacketPackages.Affine.Availability
+import Hilbert16.OrdinaryPacketPackages.Affine.Clauses
+import Hilbert16.OrdinaryPacketPackages.Affine.Core
+import Hilbert16.OrdinaryPacketPackages.Affine.Data
+import Hilbert16.OrdinaryPacketPackages.Affine.Differentiated
+import Hilbert16.OrdinaryPacketPackages.Affine.Formulas
+import Hilbert16.OrdinaryPacketPackages.Affine.LabelGrowth
+import Hilbert16.OrdinaryPacketPackages.Affine.Plans
+import Hilbert16.OrdinaryPacketPackages.Affine.Push
+import Hilbert16.OrdinaryPacketPackages.Affine.Rooms
+import Hilbert16.OrdinaryPacketPackages.Affine.Targets
+import Hilbert16.OrdinaryPacketPackages.Affine.Tests
+import Hilbert16.OrdinaryPacketPackages.Affine.Words
+import Hilbert16.OrdinaryPacketPackages.Coordinate.Core
+import Hilbert16.OrdinaryPacketPackages.Coordinate.Data
+import Hilbert16.OrdinaryPacketPackages.Coordinate.Map
+import Hilbert16.OrdinaryPacketPackages.Coordinate.Plan
+import Hilbert16.OrdinaryPacketPackages.Passive.Clauses
+import Hilbert16.OrdinaryPacketPackages.Passive.Core
+import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialRoomControls
+import Hilbert16.OrdinaryPacketPackages.Passive.Profile.InitialStripData
+import Hilbert16.OrdinaryPacketPackages.Passive.Profile.RebaseDomainsClause
+import Hilbert16.OrdinaryPacketPackages.Passive.Profile.ScalarControls
+import Hilbert16.OrdinaryPacketPackages.Pending.AffinePullItemFit
+import Hilbert16.OrdinaryPacketPackages.Pending.AffinePullRequirementFit
+import Hilbert16.OrdinaryPacketPackages.Pending.AffineRebase
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateGrowth
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePlannedEstimates.Formula
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePlannedEstimates.Merge
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinatePreplanRefines
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateRebaseDomainTransport
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateRequestFacts
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateSourceRetention
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Family
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateStartRestrictionTransport.Test
+import Hilbert16.OrdinaryPacketPackages.Pending.CoordinateTransition
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Anchors
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Core
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Data
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.Overlay
+import Hilbert16.OrdinaryPacketPackages.Pending.FunctionSource.PlanMonotone
+import Hilbert16.OrdinaryPacketPackages.Pending.RestrictedSourceRetention
+import Hilbert16.OrdinaryPacketPackages.Restriction.Bounds
+import Hilbert16.OrdinaryPacketPackages.Restriction.Core
+import Hilbert16.OrdinaryPacketPackages.Restriction.Data
+import Hilbert16.OrdinaryPacketPackages.Restriction.Evaluation
+import Hilbert16.OrdinaryPacketPackages.Restriction.UniformBounds
+import Hilbert16.OrdinaryPacketPackages.Sharp.Core
+import Hilbert16.OrdinaryPacketPackages.Sharp.Data
+import Hilbert16.OrdinaryPacketPackages.SourceControls.Foundations
+import Hilbert16.OrdinaryPacketPackages.SourceDemand
+import Hilbert16.OrdinaryProducers.DifferentiatedLimit
+import Hilbert16.OrdinaryProducers.Pending.ProjectOrdinaryDeriv
+import Hilbert16.OrdinaryProducers.Pending.ProjectOrdinaryDrift
+import Hilbert16.OrdinaryProducers.SameRoomDerivative
+import Hilbert16.OrdinaryProducers.SectionBackgroundTransition
+import Hilbert16.OrdinaryProducers.SectionBounds
+import Hilbert16.OrdinaryProducers.SectionCore
+import Hilbert16.OrdinaryProducers.SectionEval
+import Hilbert16.OrdinaryProducers.SectionFamily
+import Hilbert16.OrdinaryProducers.SectionJet
+import Hilbert16.OrdinaryProducers.SectionPlan
+import Hilbert16.OrdinaryProducers.SectionRequest
+import Hilbert16.OrdinaryProducers.SectionResponse
+import Hilbert16.OrdinaryProducers.SectionRoom
+import Hilbert16.OrdinaryProducers.SectionTransition
+import Hilbert16.OwningSymbols.Assembly
+import Hilbert16.OwningSymbols.BackgroundSeries
+import Hilbert16.OwningSymbols.RequestUnion
+import Hilbert16.OwningSymbols.Step
+import Hilbert16.OwningSymbols.SymbolBand
+import Hilbert16.OwningSymbols.TailSeries
+import Hilbert16.PackageProofs.CoupledGrowth.Top
+import Hilbert16.PackageProofs.HolomorphicProxies.Top
+import Hilbert16.PackageProofs.SourceEnvelope.Top
+import Hilbert16.PackageProofs.SourceRatios.BoundedMechanisms
+import Hilbert16.PackageProofs.SourceRatios.CutoffGtEscape
+import Hilbert16.PackageProofs.SourceRatios.EscapeExponential
+import Hilbert16.PackageProofs.SourceRatios.LargeMechanisms
+import Hilbert16.PackageProofs.SourceRatios.TargetComparisons
+import Hilbert16.PackageProofs.WeightedMaximum.FinalBounds
+import Hilbert16.PackageProofs.WeightedMaximum.FixedCutMaximum
+import Hilbert16.PacketCalculus.AmbientJetProducts
+import Hilbert16.PacketCalculus.AnalyticArrayCoefficient
+import Hilbert16.PacketCalculus.CurrentMonomial
+import Hilbert16.PacketCalculus.FreeOwningDerivatives
+import Hilbert16.PacketCalculus.LiftedDerivatives
+import Hilbert16.PacketCalculus.LiftedEvaluation
+import Hilbert16.PacketCalculus.LocalExponentSupport
+import Hilbert16.PacketCalculus.OrdinaryTerminalPolynomial
+import Hilbert16.PacketCalculus.OutputEstimates
+import Hilbert16.PacketCalculus.Pending.BoundsTransfer
+import Hilbert16.PacketCalculus.Pending.NextPhaseFringeMargin
+import Hilbert16.PacketCalculus.Pending.OrdinaryCoefficientJetBound
+import Hilbert16.PacketCalculus.Pending.OverlayTransportForwardFamilies
+import Hilbert16.PacketCalculus.Pending.PolySourceAlgebra
+import Hilbert16.PacketCalculus.Pending.RetestTaylorAffine
+import Hilbert16.PacketCalculus.Pending.RetestTaylorAnalytic
+import Hilbert16.PacketCalculus.Pending.RetestTaylorPolynomial
+import Hilbert16.PacketCalculus.PolyAvailability
+import Hilbert16.PacketCalculus.PolyPacket
+import Hilbert16.PacketCalculus.SourceChildEvaluations
+import Hilbert16.PacketCalculus.SourceDemand.Pending.CapturedForwardAnchors.Clauses
+import Hilbert16.PacketCalculus.SourceDemand.Pending.RestrictCapsGrowthExtension
+import Hilbert16.PacketCalculus.SourceDemand.PolynomialData
+import Hilbert16.PacketCalculus.SourceRequirements
+import Hilbert16.PacketCalculus.TriangularAnalytic
+import Hilbert16.PacketCalculus.ValueOffsetProfiles
+import Hilbert16.PositivePackets.Pending.FixedOrdinaryRegimeTargets
+import Hilbert16.RawPacketCovers.AtomicCompiler
+import Hilbert16.RawPacketCovers.AtomicFrameCompiler
+import Hilbert16.RawPackets.AtomicConcreteCohortFrameContextSources
+import Hilbert16.RawPackets.AtomicConcreteCohortFrameSelectionDomains
+import Hilbert16.RawPackets.AtomicFramePacketConstruction
+import Hilbert16.RawPackets.AtomicFrameParts
+import Hilbert16.RawPackets.AtomicResidualRawCompilation
+import Hilbert16.RawPackets.ChartFrameProvenance
+import Hilbert16.RawPackets.ConcreteChartFramedRawSelection
+import Hilbert16.RawPackets.FrameAtomSelectionSources
+import Hilbert16.RawPackets.FrameChartDefs
+import Hilbert16.RawPackets.Pending.AtomicResidualPacketData.NativeControls
+import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.AtomicRoomTransport
+import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.MapRoomTransport
+import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.PolynomialRoomTransport
+import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.RoomTransportDef
+import Hilbert16.RawPackets.Pending.AtomicResidualScalarNormalization.SourceConstruction
+import Hilbert16.RawPackets.Pending.ChartFrameEvaluation
+import Hilbert16.RawPackets.Pending.CommonChartExtension
+import Hilbert16.RawPackets.Pending.FieldPropertyTransport
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.ChartRawCoveredRestriction
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Context
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Dispersal
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.FamilyStarts
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.FreeRuleStateData
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.JointGood
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SeedFamily
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SeedFamilyFreeRules
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.Seeds
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedFamilies
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedFreeAimedTests
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedFreeContinueFamily
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedFreeExactGrowth
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedFreeForwardFamilies
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedFreeGrowthAt
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedFreeProbeTests
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedFreeRebase
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedFreeSuccessors
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedSelectedFamily
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Port.SuppliedStateContinueRetained
+import Hilbert16.RawPackets.Pending.JointChartFramePacket.Transfers
+import Hilbert16.RawPackets.PrimitiveChartSource
+import Hilbert16.RawPackets.PrimitiveLibraryConcretePlanSources
+import Hilbert16.RawPackets.PrimitiveLibraryForwardPlanSources
+import Hilbert16.RawPackets.Scalar
+import Hilbert16.RawPackets.TerminalConcretePlanSourceChart
+import Hilbert16.RawPackets.TerminalRegimeGraphDefs
+import Hilbert16.Retest.ArrayDerivation
+import Hilbert16.Retest.ArrayTransport
+import Hilbert16.Retest.BackgroundImplicitWeights
+import Hilbert16.Retest.ChartComposition
+import Hilbert16.Retest.CoefficientFiber
+import Hilbert16.Retest.DerivativeSupport
+import Hilbert16.Retest.FlagInsertion
+import Hilbert16.Retest.MonomialShift
+import Hilbert16.Retest.RefinementExtraction
+import Hilbert16.RetestCompatibility.Ordinary.AnalyticConstruction
+import Hilbert16.RetestCompatibility.Ordinary.ImplicitConstruction
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.DependentConstruction
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.FreeArrays
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.GraftedBand
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveExponential
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RecursiveScales
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedConstants
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedLastExp
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedMonomials
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedScales
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolCore
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.RetainedSymbolSeries
+import Hilbert16.RetestCompatibility.Ordinary.Pending.DerivativePassive.SeriesBand
+import Hilbert16.RetestCompatibility.Ordinary.PolynomialConstruction
+import Hilbert16.RetestCompatibility.Ordinary.SourceRecipe
+import Hilbert16.RootTargets.RootControl
+import Hilbert16.RootTargets.RootFormula
+import Hilbert16.RootTargets.RootSkeleton
+import Hilbert16.RootTargets.RootThreshold
+import Hilbert16.RootTargets.RootUniform
+import Hilbert16.Separation.AngularControls
+import Hilbert16.Separation.BandPhaseStrip
+import Hilbert16.Separation.BlockBoundary
+import Hilbert16.Separation.ControlledProxyFamilyPackage
+import Hilbert16.Separation.CoupledFamilyAssembly
+import Hilbert16.Separation.CoupledGrowthPropagation
+import Hilbert16.Separation.CutoffEnvelope
+import Hilbert16.Separation.FirstLeafFamiliesPackage
+import Hilbert16.Separation.FirstLeafRootRequest
+import Hilbert16.Separation.FlagEvaluation
+import Hilbert16.Separation.Flags
+import Hilbert16.Separation.FringeComparisons
+import Hilbert16.Separation.GoodPhase
+import Hilbert16.Separation.HeightRegimes
+import Hilbert16.Separation.InnerMaximum
+import Hilbert16.Separation.InnerProxyControl
+import Hilbert16.Separation.JoinEnvelope
+import Hilbert16.Separation.OuterPacket
+import Hilbert16.Separation.OuterPhase
+import Hilbert16.Separation.Pending.ChildEarlierTerms
+import Hilbert16.Separation.Pending.ChildIsolationEstimate
+import Hilbert16.Separation.Pending.ChildLaterTerms
+import Hilbert16.Separation.Pending.ChildNewJoinError
+import Hilbert16.Separation.Pending.CollarSmoothWidth
+import Hilbert16.Separation.Pending.CoupledPieceCentral
+import Hilbert16.Separation.Pending.CoupledPieceEvaluation
+import Hilbert16.Separation.Pending.CoupledPieceJet
+import Hilbert16.Separation.Pending.CoupledPieceSmooth
+import Hilbert16.Separation.Pending.EarlierCollarPlacement
+import Hilbert16.Separation.Pending.FirstLeafProbeSupplyExists
+import Hilbert16.Separation.Pending.FirstLeafRooms
+import Hilbert16.Separation.Pending.FirstLeafTargetPlanExists
+import Hilbert16.Separation.Pending.GlueSourcesAtOfParts
+import Hilbert16.Separation.Pending.GoodSlopeOfPhase
+import Hilbert16.Separation.Pending.InnerBarrierMaximum
+import Hilbert16.Separation.Pending.InnerProxiesExist
+import Hilbert16.Separation.Pending.PacketSuccessorClauses
+import Hilbert16.Separation.Pending.ProxyCutFrontierCommon
+import Hilbert16.Separation.Pending.ProxyRegularOfReady
+import Hilbert16.Separation.Pending.RaisedBounds
+import Hilbert16.Separation.Pending.StateInnerInputs
+import Hilbert16.Separation.Pending.StatePacket
+import Hilbert16.Separation.Pending.StateSeamsOfInputs
+import Hilbert16.Separation.Pending.StripWindowTopology
+import Hilbert16.Separation.Pending.UniformOldJoinErrors
+import Hilbert16.Separation.Pending.UniformPieceSources
+import Hilbert16.Separation.Pending.UniformSeamJoinSources
+import Hilbert16.Separation.Pending.WindowBarrierBound
+import Hilbert16.Separation.RemainderOscillation
+import Hilbert16.Separation.ShiftedColumnsPackage
+import Hilbert16.Separation.SourceEnvelopePackage
+import Hilbert16.Separation.SourceRatiosPackage
+import Hilbert16.Separation.TailNarrowing
+import Hilbert16.Separation.TerminalComparisonPackage
+import Hilbert16.Separation.UniformFamilies
+import Hilbert16.Separation.ValueCorrection
+import Hilbert16.Separation.VanishingMajorant
+import Hilbert16.Separation.WeightedMaximumPackage
+import Hilbert16.TerminalAnnuli.LitGraph
+import Hilbert16.TerminalAtlas.ChartFramedRecipe.BackgroundTailCoordinates
+import Hilbert16.TerminalAtlas.ChartFramedRecipe.Construction
+import Hilbert16.TerminalAtlas.ChartFramedRecipe.MappedAtoms
+import Hilbert16.TerminalAtlas.ChartFramedRecipe.Recipe
+import Hilbert16.TerminalAtlas.DependentOrdinaryBackgroundCoordinates
+import Hilbert16.TerminalAtlas.InitialChartCore
+import Hilbert16.TerminalAtlas.InitialChartField
+import Hilbert16.TerminalAtlas.InitialChartFieldOf
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlanContinuation
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.PlannedResponse
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.SelectedFamilyFacts
+import Hilbert16.TerminalAtlas.Pending.InitialChartData.StripFamily
+import Hilbert16.TerminalAtlas.Pending.OrdinaryCoordinates.Recovery
+import Hilbert16.TerminalAtlas.RootAdapter.Assembly
+import Hilbert16.TerminalAtlas.RootAdapter.Residuals
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.CanonicalMonomialSource
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicRawCompilation
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.FrameAtomicScalarCompilation
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationConstruction
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.NormalizationOutputSource
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.PolynomialRecipeActual
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarAssemblyRecipe
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.ScalarNormalizationMaps
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.SelectedMonomialConstruction
+import Hilbert16.TerminalModels.Pending.TerminalRecipe.SemanticZeroConstruction
+import Hilbert16.TerminalModels.RealFactorCharts
+import Hilbert16.TerminalModels.RootFiberInvariance
+import Hilbert16.ZeroTargets.ChildTransport
+import Hilbert16.ZeroTargets.Pending.ReadyConj
+import Hilbert16.ZeroTargets.Pending.TerminalSourceExists
+import Hilbert16.ZeroTargets.PrelimPackage
+import Hilbert16.ZeroTargets.RootValue
+/-! # Scalar normalization on the constructed residual library
+
+The terminal raw residuals of the frame route are polynomials of packets of one library that is
+built literally: the native preparation of the atomic cohort, its finite map extension and its
+finite polynomial extension. Each of these preparations pulls fixed domain lists back and
+transports fitted rooms, by the native room bound of the cohort and the closure rules of the map
+and polynomial extensions; an arbitrary preparation need not do either, since a request may
+shrink its ordinary neighbourhood further. The two properties are therefore produced where the
+library is built and are kept with the raw source. The normalization by monomials and the sum of
+squares then run on that same library with both properties, and the terminal resolution reads the
+resulting common scalar exactly as before.
+Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,245–354,407–429;
+11-counting.tex:838–879,911–923.
+-/
+
+set_option autoImplicit false
+noncomputable section
+namespace Hilbert16.FramePolynomial
+open Hilbert16.LocalElimination
+open Set Hilbert16.Blueprint Hilbert16.Blueprint.Elimination Hilbert16.RawPackets
+open Hilbert16.RawPacketCovers Hilbert16.TerminalAtlas Hilbert16.TerminalModels.TerminalRecipe
+open Hilbert16.RawPackets.ResidualNormalization Hilbert16.OneRateLayers.PathSupply
+
+/-- A library source pulls the fixed domain lists back, transports fitted rooms
+and preserves word inclusion through its finite preparation.
+Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,245–313,407–429. -/
+def SourcePreparationTransport {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
+    {C : PacketCore Tag F n b} {D : PacketData C} {s : ℕ} {Q : Fin s → PacketCore Tag F n b} :
+    ContextPacketSource C D Q → Prop
+  | .maps _ => True
+  | .library _ _ prepare _ _ _ _ _ =>
+      PreparationDomainPullbacks C prepare ∧ RoomTransport C prepare ∧ PreparationReadsWords prepare
+
+/-- The residual construction supplies a frame library. Its scalar is built
+on that same library by the retained normalization.
+Source: 04-calculus.tex:245–354,407–429; 11-counting.tex:864–879. -/
+def IsFrameLibrarySource {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
+    {C : PacketCore Tag F n b} {D : PacketData C} {s : ℕ} {Q : Fin s → PacketCore Tag F n b} :
+    ContextPacketSource C D Q → Prop
+  | .maps _ => False
+  | .library .. => True
+
+/-- The retained library has complex datum laws on its polynomial payloads.
+Source: 04-calculus.tex:46–77,245–354; 11-counting.tex:864–884. -/
+def SourcePayloadLaw {Tag : Type} {m n k : ℕ} {F : FlagSignature m k} {b : Space n}
+    {C : PacketCore Tag F n b} {D : PacketData C} {s : ℕ} {Q : Fin s → PacketCore Tag F n b} :
+    ContextPacketSource C D Q → Prop
+  | .maps _ => True
+  | .library _ _ _ _ _ L _ _ => FramePayloadLawOnLibrary L
+
+/-- The library case of `SourcePreparationTransport`, as a statement about its preparation. -/
+theorem sourcePreparationTransport_library {Tag : Type} {m n k : ℕ} {F : FlagSignature m k}
+    {b : Space n} {C : PacketCore Tag F n b} {D : PacketData C} {s : ℕ}
+    {Q : Fin s → PacketCore Tag F n b}
+    (hstates : ∀ h, ∃ R₀ : PacketRequest m n k b,
+      (D.availability.state h).request = (D.plan R₀).working)
+    {β : Type} (Src : β → SeededFrameAtom C)
+    (prepare : PacketRequest m n k b → PacketRequest m n k b)
+    (refines : ∀ R : PacketRequest m n k b, R.Refines (prepare R))
+    {ι : Type} (W : ι → FrameAtom C) (L : FrameLibraryData D Src prepare refines W)
+    (index : Fin s → ι) (index_core : ∀ j, (W (index j)).core = Q j) :
+    SourcePreparationTransport
+        (ContextPacketSource.library hstates Src prepare refines W L index index_core) ↔
+      PreparationDomainPullbacks C prepare ∧ RoomTransport C prepare ∧ PreparationReadsWords prepare :=
+  Iff.rfl
+
+/-- The constructed residual library retains room and word controls. On a chart with a large
+primitive input, the actual atomic datum, its finite map extension and its finite polynomial
+extension give chart-framed raw residuals whose library source pulls domain lists back,
+transports fitted rooms and preserves word inclusion. Retain the actual residual expressions before
+forgetting the selected primitive and ordinary leaves.
+Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–158,245–313;
+11-counting.tex:838–879. -/
+private theorem frameCompilation_with_residuals
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A) (needPayload : Prop)
+    (RoomLaw : ∀ {Tag : Type} {m' n' k' : ℕ} {F : FlagSignature m' k'} {b : Space n'},
+      RealPacketField Tag F n' b → Prop)
+    (select : ∃ D : TerminalFrameAtomicPacketData A,
+      RoomLaw D.context ∧ AtomicFramePacketConstruction H D ∧ AtomicResidualRawCompilation D ∧
+      (needPayload → AtomicPayloadLaw D)) :
+    ∃ raw : ChartFramedRawData T, SourcePreparationTransport raw.packet.raw_source ∧
+      IsFrameLibrarySource raw.packet.raw_source ∧ RoomLaw raw.packet.context ∧
+      (needPayload → SourcePayloadLaw raw.packet.raw_source) ∧
+      RootAdapter.Residuals raw.packet := by
+  classical
+  obtain ⟨D, room, construction, library, payload⟩ := select
+  obtain ⟨ht, hmaps, hp⟩ := atomicPreparation_transport_and_domains H D construction
+  obtain ⟨c, hc, r, enum, prepare₁, refines₁, hdomains₁, hliteral₁, href₁,
+    L₁, hcontext₁, hgrowth₁, hseeds₁, hold₁, index, hindex, Z, prepare₂, refines₂,
+    hdomains₂, hliteral₂, href₂, L₂, hcontext₂, hgrowth₂, hseeds₂, hold₂, hnew₂, hrecipes,
+    data, paths, hregime, hguards, C, hpoly, hid, hcore, hsource⟩ := library
+  have ht₁ : RoomTransport D.context.core prepare₁ := by
+    rw [hliteral₁]
+    apply roomTransport_finiteMaps r D.prepare D.refines
+      (fun _ => D.context.core) (fun x => (D.atomic (enum x).val).core)
+      (fun x => ((D.atomic_source (enum x).val).getRight (enum x).property).val)
+      (fun _ => D.library.growthBound c) ht hp
+    intro x
+    apply hmaps (enum x).val
+    exact Sum.eq_right_iff_getRight_eq.mpr ⟨(enum x).property, rfl⟩
+  have prepareWords := AtomicResidualPacketData.atomicResidualPreparation_readsWords D
+    (AtomicResidualPacketData.construction_native_readsWords H D construction) c r enum
+    hliteral₁ (fun i => L₁.growthBound (index i)) L₁.contextGrowthBound hliteral₂
+  have ht₂ : RoomTransport D.context.core prepare₂ := by
+    rw [hliteral₂]
+    exact roomTransport_finitePolynomials
+      (frameLiteralTuple D.leaf) T.equationCount prepare₁ refines₁
+      (fun j => (A.polynomial j).complex)
+      (fun i => L₁.growthBound (index i)) L₁.contextGrowthBound ht₁
+  obtain ⟨context, atomic⟩ := chartFramedRecipes_of_atomicFrameConstruction H D construction
+  refine ⟨{ packet := C.toRawData
+            context_recipe := context.some
+            recipe := fun j => .realPolynomial context.some (C.recipe j)
+              (fun i => (atomic i).some) }, ?_, ?_, room, ?_, RootAdapter.frame_residuals H D construction C⟩
+  · show SourcePreparationTransport C.source
+    rw [hsource]
+    exact (sourcePreparationTransport_library _ _ _ _ _ _ _ _).mpr ⟨hdomains₂, ht₂, prepareWords⟩
+  · show IsFrameLibrarySource C.source
+    rw [hsource]
+    trivial
+  · show needPayload → SourcePayloadLaw C.source
+    rw [hsource]
+    intro needed
+    obtain ⟨maps, context, hctx, base, atomic, normal, law⟩ := payload needed
+    refine ⟨maps, context, hcontext₂.trans (hcontext₁.trans hctx), hrecipes maps base ?_, normal, law⟩
+    intro x
+    exact atomic (enum x).val ((D.atomic_source (enum x).val).getRight (enum x).property)
+      (Sum.eq_right_iff_getRight_eq.mpr ⟨(enum x).property, rfl⟩)
+
+/-- The constructed residual library retains room and word controls. On a chart with a large
+primitive input, the actual atomic datum, its finite map extension and its finite polynomial
+extension give chart-framed raw residuals whose library source pulls domain lists back,
+transports fitted rooms and preserves word inclusion.
+Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,95–158,245–313;
+11-counting.tex:838–879. -/
+private theorem atomicFrameChartFramedRawData_transport_and_payload_of_compilation
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A) (needPayload : Prop)
+    (RoomLaw : ∀ {Tag : Type} {m' n' k' : ℕ} {F : FlagSignature m' k'} {b : Space n'},
+      RealPacketField Tag F n' b → Prop)
+    (select : ∃ D : TerminalFrameAtomicPacketData A,
+      RoomLaw D.context ∧ AtomicFramePacketConstruction H D ∧ AtomicResidualRawCompilation D ∧
+      (needPayload → AtomicPayloadLaw D)) :
+    ∃ raw : ChartFramedRawData T, SourcePreparationTransport raw.packet.raw_source ∧
+      IsFrameLibrarySource raw.packet.raw_source ∧ RoomLaw raw.packet.context ∧
+      (needPayload → SourcePayloadLaw raw.packet.raw_source) := by
+  obtain ⟨raw, ht, lib, room, payload, _⟩ :=
+    frameCompilation_with_residuals H needPayload RoomLaw select
+  exact ⟨raw, ht, lib, room, payload⟩
+
+private theorem atomicFrameChartFramedRawData_transport_of_compilation
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A)
+    (RoomLaw : ∀ {Tag : Type} {m' n' k' : ℕ} {F : FlagSignature m' k'} {b : Space n'},
+      RealPacketField Tag F n' b → Prop)
+    (select : ∃ D : TerminalFrameAtomicPacketData A,
+      RoomLaw D.context ∧ AtomicFramePacketConstruction H D ∧ AtomicResidualRawCompilation D) :
+    ∃ raw : ChartFramedRawData T, SourcePreparationTransport raw.packet.raw_source ∧
+      IsFrameLibrarySource raw.packet.raw_source ∧ RoomLaw raw.packet.context := by
+  obtain ⟨raw, transport, library, room, _⟩ :=
+    atomicFrameChartFramedRawData_transport_and_payload_of_compilation H False RoomLaw (by
+      obtain ⟨D, room, construction, compiled⟩ := select
+      exact ⟨D, room, construction, compiled, False.elim⟩)
+  exact ⟨raw, transport, library, room⟩
+
+theorem atomicFrameChartFramedRawData_transport_exists
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A)
+    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
+      PrimitiveLibraryConcretePlanSources (T.call j).primitive.library)
+    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
+    ∃ raw : ChartFramedRawData T, SourcePreparationTransport raw.packet.raw_source := by
+  obtain ⟨raw, transport, _⟩ := atomicFrameChartFramedRawData_transport_of_compilation H (fun _ => True) (by
+    obtain ⟨D, construction⟩ := atomicResidualRawCompilation_exists H sourceLibraries hlarge
+    exact ⟨D, trivial, construction⟩)
+  exact ⟨raw, transport⟩
+
+theorem atomicFrameChartFramedRawData_forward_transport_exists
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A)
+    (parentRoom : H.roomFree = H.coordinates.freeDomain)
+    (parentForward : ForwardFreeSet H.signature H.point H.roomFree)
+    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
+      PrimitiveLibraryForwardPlanSources (T.call j).primitive.library)
+    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
+    ∃ raw : ChartFramedRawData T, SourcePreparationTransport raw.packet.raw_source ∧ RootForwardFreeRoom raw.packet.context.core := by
+  obtain ⟨raw, transport, _, forward⟩ :=
+    atomicFrameChartFramedRawData_transport_of_compilation H (fun P => RootForwardFreeRoom P.core)
+      (atomicResidualRawCompilation_with_forward_exists H parentRoom parentForward sourceLibraries hlarge)
+  exact ⟨raw, transport, forward⟩
+
+/-- The selected raw residual family's literal context datum retains its
+certified starts and nested rebases for the polynomial library.
+Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,245–354;
+11-counting.tex:838–879. -/
+theorem atomicFrameChartFramedRawData_nativeAnchorLaws_transport_exists
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A)
+    (parentRoom : H.roomFree = H.coordinates.freeDomain)
+    (parentForward : ForwardFreeSet H.signature H.point H.roomFree)
+    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
+      PrimitiveLibraryForwardPlanSources (T.call j).primitive.library)
+    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
+    ∃ raw : ChartFramedRawData T,
+      SourcePreparationTransport raw.packet.raw_source ∧
+      IsFrameLibrarySource raw.packet.raw_source ∧ FieldTestLaws raw.packet.context ∧
+      CertifiedFamilyStartRestrictions raw.packet.context.data.uniform_forward_anchors ∧
+      CertifiedFamilyRebaseDomains raw.packet.context.data.uniform_forward_anchors := by
+  apply atomicFrameChartFramedRawData_transport_of_compilation H
+    (fun P => FieldTestLaws P ∧ CertifiedFamilyStartRestrictions P.data.uniform_forward_anchors ∧
+      CertifiedFamilyRebaseDomains P.data.uniform_forward_anchors)
+  obtain ⟨D, laws, compiled, X, _, construction⟩ :=
+    atomicResidualRawCompilation_with_nativeAnchorLaws_exists H parentRoom parentForward sourceLibraries hlarge
+  exact ⟨D, laws, ⟨X, construction⟩, compiled⟩
+
+/-- The selected raw residual family carries the test laws of its actual
+context and the two preparation invariants of its library.
+Source: 03-separation.tex:91–112; 04-calculus.tex:46–77,245–354;
+11-counting.tex:838–879. -/
+theorem atomicFrameChartFramedRawData_contextLaws_transport_exists
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A)
+    (parentRoom : H.roomFree = H.coordinates.freeDomain)
+    (parentForward : ForwardFreeSet H.signature H.point H.roomFree)
+    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
+      PrimitiveLibraryForwardPlanSources (T.call j).primitive.library)
+    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
+    ∃ raw : ChartFramedRawData T,
+      SourcePreparationTransport raw.packet.raw_source ∧ FieldTestLaws raw.packet.context := by
+  obtain ⟨raw, transport, _, laws, _, _⟩ :=
+    atomicFrameChartFramedRawData_nativeAnchorLaws_transport_exists H parentRoom parentForward
+      sourceLibraries hlarge
+  exact ⟨raw, transport, laws⟩
+
+/-- The raw selection carries the complex datum supplier on its original
+frame seeds through the same extended library.
+Source: 04-calculus.tex:46–77,245–354; 11-counting.tex:864–884. -/
+theorem atomicFrameChartFramedRawData_with_payloadLaw
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A)
+    (parentRoom : H.roomFree = H.coordinates.freeDomain)
+    (parentForward : ForwardFreeSet H.signature H.point H.roomFree)
+    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
+      PrimitiveLibraryForwardPlanSources (T.call j).primitive.library)
+    (hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary) :
+    ∃ raw : ChartFramedRawData T,
+      SourcePreparationTransport raw.packet.raw_source ∧ IsFrameLibrarySource raw.packet.raw_source ∧
+      FieldTestLaws raw.packet.context ∧ SourcePayloadLaw raw.packet.raw_source := by
+  obtain ⟨raw, transport, library, field, payload⟩ :=
+    atomicFrameChartFramedRawData_transport_and_payload_of_compilation H True (fun P => FieldTestLaws P) (by
+      obtain ⟨D, laws, compiled, X, registered, construction⟩ :=
+        atomicResidualRawCompilation_with_contextLaws_exists H parentRoom parentForward sourceLibraries hlarge
+      exact ⟨D, laws, ⟨X, construction⟩, compiled, fun _ =>
+        atomicFrameConstruction_payloadLaw D X registered construction⟩)
+  exact ⟨raw, transport, library, field, payload trivial⟩
+
+#print axioms atomicFrameChartFramedRawData_with_payloadLaw
+#print axioms atomicFrameChartFramedRawData_nativeAnchorLaws_transport_exists
+#print axioms atomicFrameChartFramedRawData_contextLaws_transport_exists
+
+/-- **Both chart cases carry the invariants.** The frame case carries them by the construction;
+the bounded-clock case has a map source.
+Source: 04-calculus.tex:90–158,245–313; 11-counting.tex:838–879. -/
+theorem concreteChartFramedRawData_transport_exists
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A)
+    (sourceLibraries : ∀ j, ¬ (H.input j).IsOrdinary →
+      PrimitiveLibraryConcretePlanSources (T.call j).primitive.library) :
+    ∃ raw : ChartFramedRawData T, SourcePreparationTransport raw.packet.raw_source := by
+  classical
+  by_cases hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary
+  · exact atomicFrameChartFramedRawData_transport_exists H sourceLibraries hlarge
+  · have hsmall : ∀ i j word, A.atom i = .primitive j word → (H.input j).IsOrdinary := by
+      intro i j word hi
+      by_contra hj
+      exact hlarge ⟨i, j, word, hi, hj⟩
+    exact ⟨(chartFramedAtomSelection H hsmall).toRawData, trivial⟩
+
+theorem concreteChartFramedRawData_forward_transport_exists
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} {A : TerminalAtomicPresentation T}
+    (H : AtomicFrameChart A)
+    (parentRoom : H.roomFree = H.coordinates.freeDomain)
+    (parentForward : ForwardFreeSet H.signature H.point H.roomFree)
+    (sourceLibraries : ∀ j, PrimitiveLibraryForwardPlanSources (T.call j).primitive.library) :
+    ∃ raw : ChartFramedRawData T, SourcePreparationTransport raw.packet.raw_source ∧ RootForwardFreeRoom raw.packet.context.core := by
+  classical
+  by_cases hlarge : ∃ i j word, A.atom i = .primitive j word ∧ ¬ (H.input j).IsOrdinary
+  · exact atomicFrameChartFramedRawData_forward_transport_exists H parentRoom parentForward
+      (fun j _ => sourceLibraries j) hlarge
+  · have hsmall : ∀ i j word, A.atom i = .primitive j word → (H.input j).IsOrdinary := by
+      intro i j word hi
+      by_contra hj
+      exact hlarge ⟨i, j, word, hi, hj⟩
+    refine ⟨(chartFramedAtomSelection H hsmall).toRawData, trivial, ?_⟩
+    change ForwardFreeSet H.signature H.point H.roomFree
+    exact parentForward
+
+/-- The graph and the chart-framed raw family, selected together, with the invariants of their
+raw source.
+Source: 11-counting.tex:704–778,838–879; 04-calculus.tex:245–354. -/
+theorem joint_chartFramed_raw_packet_selection_forward_transport
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
+    (sequence : ℕ → Space (a + n + extra))
+    (hzero : ∀ q, sequence q ∈ G.zeros)
+    (hcorner : ¬ Nonempty (BoundedTerminalJetCorner E G sequence)) :
+    ∃ T : DivergentTerminalGraph G sequence, ∃ raw : ChartFramedRawData T,
+      SourcePreparationTransport raw.packet.raw_source ∧ RootForwardFreeRoom raw.packet.context.core := by
+  obtain ⟨N, H, room, forward, sources⟩ :=
+    terminal_forward_source_frame_chart_exists E G sequence hzero hcorner
+  exact ⟨N.graph, concreteChartFramedRawData_forward_transport_exists H room forward sources⟩
+
+theorem joint_chartFramed_raw_packet_selection_transport
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
+    (sequence : ℕ → Space (a + n + extra))
+    (hzero : ∀ q, sequence q ∈ G.zeros)
+    (hcorner : ¬ Nonempty (BoundedTerminalJetCorner E G sequence)) :
+    ∃ T : DivergentTerminalGraph G sequence, ∃ raw : ChartFramedRawData T,
+      SourcePreparationTransport raw.packet.raw_source := by
+  obtain ⟨T, raw, transport, _⟩ :=
+    joint_chartFramed_raw_packet_selection_forward_transport E G sequence hzero hcorner
+  exact ⟨T, raw, transport⟩
+
+#print axioms joint_chartFramed_raw_packet_selection_forward_transport
+
+/-- The bounded corner, or a selected raw family whose source carries the preparation controls.
+Source: 11-counting.tex:704–778,838–879. -/
+theorem terminal_chartFramed_raw_packet_regimes_transport
+    {a n m extra : ℕ} {S : OpenSystem a n m}
+    (E : TerminalSystem S) (G : OpenSystem.Generated S extra)
+    (sequence : ℕ → Space (a + n + extra)) (hzero : ∀ q, sequence q ∈ G.zeros) :
+    Nonempty (BoundedTerminalJetCorner E G sequence) ∨
+      ∃ T : DivergentTerminalGraph G sequence, ∃ raw : ChartFramedRawData T,
+        SourcePreparationTransport raw.packet.raw_source := by
+  classical
+  by_cases h : Nonempty (BoundedTerminalJetCorner E G sequence)
+  · exact Or.inl h
+  · exact Or.inr (joint_chartFramed_raw_packet_selection_transport E G sequence hzero h)
+
+/-- Normalization on a source with the preparation controls. A map source is normalized by its
+maps; a library source by monomials and squares built on the same library, whose extended
+preparations preserve the room and word controls.
+Source: 04-calculus.tex:245–354,407–429; 11-counting.tex:872–879. -/
+theorem scalarNormalizationSource_of_transport {a n m extra : ℕ}
+    {S : OpenSystem a n m} {G : OpenSystem.Generated S extra}
+    {sequence : ℕ → Space (a + n + extra)} {T : DivergentTerminalGraph G sequence}
+    (hzero : ∀ q, sequence q ∈ G.zeros) (source : TerminalRawPacketData T)
+    (htransport : SourcePreparationTransport source.raw_source) :
+    Nonempty (ScalarNormalizationSourceData source source.raw_source) := by
+  classical
+  cases hsource : source.raw_source with
+  | maps eval =>
+      simpa only [hsource] using exists_scalarNormalization_source_maps hzero source eval
+  | library hstates Src prepare refines W L index index_core =>
+      rw [hsource] at htransport
+      obtain ⟨hp, ht, words⟩ := (sourcePreparationTransport_library _ _ _ _ _ _ _ _).mp htransport
+      simpa only [hsource] using
+        normalizationSource_of_roomTransport source hstates Src L words index index_core hp ht
+
+/-- Select the normalization before its assembly on a source carrying both invariants.
+Source: 04-calculus.tex:245–354; 11-counting.tex:872–894,911–923. -/
+def constructSourceScalarCompilationOfTransport {a n m extra : ℕ} {S : OpenSystem a n m}
+    {G : OpenSystem.Generated S extra} {sequence : ℕ → Space (a + n + extra)}
+    {T : DivergentTerminalGraph G sequence} (hzero : ∀ q, sequence q ∈ G.zeros)
+    (source : TerminalRawPacketData T)
+    (htransport : SourcePreparationTransport source.raw_source) :
+    SourceScalarCompilation source :=
+  let normalized := (scalarNormalizationSource_of_transport hzero source htransport).some
+  { normalization := normalized
+    assembly := (exists_scalarAssembly_recipe source normalized.normalization
+      normalized.recipe).some }
+
+/-- Assemble the same scalar chosen by the library normalization and keep
+the starts, nested rebases and growth of its native payload datum.
+Source: 03-separation.tex:91–112,1211–1287; 04-calculus.tex:46–77,245–354;
+11-counting.tex:872–894. -/
+theorem sourceScalarCompilation_with_nativeAnchorLaws
+    {a n m extra : ℕ} {S : OpenSystem a n m} {G : OpenSystem.Generated S extra}
+    {sequence : ℕ → Space (a + n + extra)} {T : DivergentTerminalGraph G sequence}
+    (source : TerminalRawPacketData T)
+    (htransport : SourcePreparationTransport source.raw_source)
+    (library : IsFrameLibrarySource source.raw_source)
+    (starts : CertifiedFamilyStartRestrictions source.context.data.uniform_forward_anchors)
+    (rebases : CertifiedFamilyRebaseDomains source.context.data.uniform_forward_anchors) :
+    ∃ compilation : SourceScalarCompilation source,
+      let D := compilation.normalization.normalization.scalar.data
+      CertifiedFamilyStartRestrictions D.uniform_forward_anchors ∧
+      CertifiedFamilyRebaseDomains D.uniform_forward_anchors ∧
+      AvailabilityLabelGrowth D.availability D.uniform_forward_anchors.growthBound := by
+  have selected : ∃ N : ScalarNormalizationSourceData source source.raw_source,
+      let D := N.normalization.scalar.data
+      CertifiedFamilyStartRestrictions D.uniform_forward_anchors ∧
+      CertifiedFamilyRebaseDomains D.uniform_forward_anchors ∧
+      AvailabilityLabelGrowth D.availability D.uniform_forward_anchors.growthBound := by
+    cases hsource : source.raw_source with
+    | maps evaluate =>
+      rw [hsource] at library
+      exact library.elim
+    | library hstates Src prepare refines W L index index_core =>
+      rw [hsource] at htransport
+      obtain ⟨domains, room, words⟩ := (sourcePreparationTransport_library _ _ _ _ _ _ _ _).mp htransport
+      obtain ⟨N, restrictStarts, rebase, growth⟩ :=
+        normalizationSource_of_roomTransport_with_anchorLaws source hstates Src L words index index_core
+          domains room
+      exact ⟨N, restrictStarts starts, rebase rebases, growth⟩
+  obtain ⟨N, native⟩ := selected
+  exact ⟨⟨N, (exists_scalarAssembly_recipe source N.normalization N.recipe).some⟩, native⟩
+
+/-- Normalize and assemble the selected frame library with the complex
+datum law of its actual square sum.
+Source: 04-calculus.tex:46–77,245–354; 11-counting.tex:872–894. -/
+theorem sourceScalarCompilation_with_payloadLaw
+    {a n m extra : ℕ} {S : OpenSystem a n m} {G : OpenSystem.Generated S extra}
+    {sequence : ℕ → Space (a + n + extra)} {T : DivergentTerminalGraph G sequence}
+    (source : TerminalRawPacketData T)
+    (htransport : SourcePreparationTransport source.raw_source)
+    (library : IsFrameLibrarySource source.raw_source)
+    (laws : SourcePayloadLaw source.raw_source) :
+    ∃ compilation : SourceScalarCompilation source,
+      ComplexDatumLaw compilation.normalization.normalization.scalar.core := by
+  have selected : ∃ N : ScalarNormalizationSourceData source source.raw_source,
+      ComplexDatumLaw N.normalization.scalar.core := by
+    cases hsource : source.raw_source with
+    | maps evaluate =>
+      rw [hsource] at library
+      exact library.elim
+    | library hstates Src prepare refines W L index index_core =>
+      rw [hsource] at htransport laws
+      obtain ⟨domains, room, words⟩ := (sourcePreparationTransport_library _ _ _ _ _ _ _ _).mp htransport
+      obtain ⟨N, _, _, _, payload⟩ :=
+        normalizationSource_of_roomTransport_with_laws source hstates Src L words index index_core domains room
+      exact ⟨N, payload laws⟩
+  obtain ⟨N, law⟩ := selected
+  exact ⟨⟨N, (exists_scalarAssembly_recipe source N.normalization N.recipe).some⟩, law⟩
+
+#print axioms sourceScalarCompilation_with_payloadLaw
+#print axioms sourceScalarCompilation_with_nativeAnchorLaws
+
+end Hilbert16.FramePolynomial

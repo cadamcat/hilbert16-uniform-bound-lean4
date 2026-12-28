@@ -1,0 +1,73 @@
+import Hilbert16.Blueprint.Kernels
+import Hilbert16.Blueprint.PrimitiveFlags
+import Hilbert16.Blueprint.PrimitiveModels
+import Hilbert16.Blueprint.RetestCoordinates
+import Hilbert16.Blueprint.Systems
+import Hilbert16.Blueprint.Terminal.Boundary.KernelBoundaryReduction
+import Hilbert16.Blueprint.Terminal.Boundary.KernelJetRewriting
+import Hilbert16.Blueprint.Terminal.Expressions
+import Hilbert16.RawPackets.Pending.TerminalCallRegimes.AdditiveBFiniteRatioSourceReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.AdditiveAOriginalFullComposition
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.BoundedKernelReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedEndpointAction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedEndpointComplete
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedEndpointInitial
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedEndpointNormalized
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedEndpointSource
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedInfiniteRatioReduction
+import Hilbert16.RawPackets.Pending.TerminalNormalizedAtomicGraph.PrimitiveSelectedMiddleChamber
+import Hilbert16.RawPackets.PrimitiveLibraryChartCohortSources
+import Hilbert16.RawPackets.TerminalRegimeGraphDefs
+/-! # Full open transfer composition at the original terminal caller -/
+
+set_option autoImplicit false
+noncomputable section
+namespace Hilbert16.RawPackets
+open Set Filter Hilbert16.Blueprint
+open scoped Topology
+
+def PrimitiveFullCompositionControls {a : ℕ} (P : AdmittedPrimitive a) (sequence : ℕ → Space a) : Prop :=
+  match P.model with
+  | .additiveA _ C => AdditiveAMiddleFullCompositionControls C sequence
+  | _ => True
+
+/-- Original actual endpoint operations and the SAME middle source
+internally construct the full old transfer on an open independent domain,
+with an actual tail and all old independent derivative identities. All
+previous complete reductions, normalized chambers and sources survive.
+Source: 10-terminal.tex:890–945,973–1029; 11-counting.tex:724–778,838–871. -/
+theorem primitive_selected_full_composition_alternative
+    (finiteRatio : AdditiveBFiniteRatioSourceReductionStatement)
+    {a : ℕ} (P : AdmittedPrimitive a) (sequence : ℕ → Space a)
+    (admitted : ∀ n, sequence n ∈ P.kernel.domain)
+    (limits : ∀ i : Fin 2,
+      ((∃ r : ℝ, 0 ≤ r ∧ Tendsto (fun n => P.model.clock i (sequence n)) atTop (𝓝 r)) ∨
+        Tendsto (fun n => P.model.clock i (sequence n)) atTop atTop))
+    (ratioLimit :
+      ((∃ r : ℝ, 0 ≤ r ∧ Tendsto
+        (fun n => P.model.clock 1 (sequence n) / P.model.clock 0 (sequence n)) atTop (𝓝 r)) ∨
+        Tendsto (fun n => P.model.clock 1 (sequence n) / P.model.clock 0 (sequence n)) atTop atTop))
+    (ordinaryLimit : Space a)
+    (ordinaryConverges : Tendsto (fun n => P.model.withoutClocks (sequence n)) atTop (𝓝 ordinaryLimit))
+    (words : Finset (List (Fin a))) :
+    (∃ R : KernelBoundaryReduction P.kernel words sequence,
+      (∀ j, PrimitiveLibraryChartCohortSources (R.rewriting.call j).primitive.library) ∧
+      ∀ j, Nonempty (TerminalCallSequenceRegime (R.rewriting.call j) (kernelBoundaryGraphSequence R))) ∨
+      (PrimitiveRemainingInfiniteRatioRegime P sequence ∧ PrimitiveMiddleChamberControls P sequence ∧
+        PrimitiveEndpointActionControls P ∧ PrimitiveEndpointSourceControls P sequence ∧
+        PrimitiveEndpointInitialControls P sequence ∧ PrimitiveEndpointNormalizedControls P sequence ∧
+        PrimitiveEndpointCompleteControls P sequence ∧ PrimitiveFullCompositionControls P sequence) := by
+  rcases primitive_selected_endpoint_complete_alternative finiteRatio P sequence admitted limits ratioLimit
+    ordinaryLimit ordinaryConverges words with hdone | hr
+  · exact Or.inl hdone
+  · apply Or.inr
+    refine ⟨hr.1, hr.2.1, hr.2.2.1, hr.2.2.2.1, hr.2.2.2.2.1, hr.2.2.2.2.2.1, hr.2.2.2.2.2.2, ?_⟩
+    rcases P with ⟨K, model, library, stateRoom, working⟩
+    cases model with
+    | additiveA S C => exact additiveA_original_full_composition C sequence hr.2.2.2.2.2.2
+    | additiveB S C => trivial
+    | layer S C => trivial
+    | stable S C => trivial
+    | mixed S C => trivial
+
+end Hilbert16.RawPackets

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "LimitCycleChallenge",
+  "solution_module": "Hilbert16.Blueprint.Main",
+  "theorem_names": [
+    "Hilbert16.Blueprint.main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

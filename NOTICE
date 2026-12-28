@@ -1,0 +1,26 @@
+hilbert16-uniform-bound-lean4
+Copyright 2026 Yao Xu
+
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+This repository contains files by other authors:
+
+OAI/ is copied unchanged from the Lean library in openai/math
+(https://github.com/openai/math), commit adc7f1241b42e322a6451854ab7e4b4c146bf78a,
+by OpenAI, licensed under the Apache License, Version 2.0; see OAI/LICENSE.
+
+Schoenflies/ is copied from schoenflies-lean
+(https://github.com/alonamaloh/schoenflies-lean),
+commit 05a43d29cde026618777db3d4e4316204ccca237,
+Copyright (c) 2026 Álvaro Begué, licensed under the Apache License, Version 2.0;
+see Schoenflies/LICENSE. It was changed by the compatibility patch
+lean/patches/schoenflies-lean-lean4341.patch of openai/math at the commit above.
+
+The definitions of solution, periodic orbit and limit cycle in
+Hilbert16/Challenge.lean and LimitCycleChallenge.lean are adapted from
+lean/ComparatorChallenges/QuinticLienard.lean of openai/math at the commit above.
+
+Several files in Hilbert16/ contain passages from the Lean library in openai/math
+at the commit above and one from Mathlib
+(https://github.com/leanprover-community/mathlib4), both licensed under the
+Apache License, Version 2.0. THIRD_PARTY.md lists the files and their sources.
